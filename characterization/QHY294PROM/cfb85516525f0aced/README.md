@@ -38,7 +38,8 @@ checked separately) or **from the SDK**. All numbers are for this unit.
   above the bias is 58 ke- at gain 0 in mode 0 and 18 ke- in mode 1; the true full well is at least that (inferred).
 - **Camera hang:** reproduced in two ways. `CloseQHYCCD` followed by opening in the other read mode (about 3% per
   switch), cleared by opening in the other mode and back. And a reboot of the PC while the camera stays powered (3 of
-  3), where the first open takes about 65 s and only a power cycle of the camera clears it. At the telescope most hangs
+  3), where the first open takes about 65 s and only cutting the USB power clears it (unplugging USB for 9 s with the
+  12 V left in worked; reopen, mode change and USB reset did not). At the telescope most hangs
   started in a running session without either, about one per 3000 exposures; that trigger is not reproduced, not in
   13721 frames over 70 h with the telescope settings and not by pulling the 12 V plug during exposures and readouts (see
   [Camera hang](#camera-hang-with-empty-frames-open-problem)).
@@ -622,8 +623,9 @@ of every run. Together with a change of read mode in the next process this does 
 The driver now refuses all-zero frames (`EmptyFrameError`), the GUI and the script warn when a readout takes more than
 30 s, and the script stops at the first empty frame. The hang in mode 1 gives frames that are not all zeros (see
 below): the camera module catches them anyway, as it gives up on a readout after 5 s and opens the camera again, but
-`tools/characterize.py` only warns and goes on. Not tested: whether `CancelQHYCCDExposingAndReadout` frees a hung
-camera, and whether switching off the USB port power (for example with `uhubctl` on a hub that supports it) is enough.
+`tools/characterize.py` only warns and goes on. `CancelQHYCCDExposingAndReadout` does not free a hung camera, but
+unplugging only the USB cable does (both tested once after a reboot, see
+[Reproduced: reboot](#reproduced-reboot-of-the-pc-with-the-camera-powered-measured-30-nov)).
 
 The script no longer calls `CloseQHYCCD` (only with `QHYCCD_CALL_CLOSE=1`), like the driver. The rerun of the mode 1
 900 s darks after that (25 Nov, 3.3 h) had no empty frames. The hang is rare, so this one run says little.
@@ -638,7 +640,8 @@ The script no longer calls `CloseQHYCCD` (only with `QHYCCD_CALL_CLOSE=1`), like
 3. Close the camera and open it in the other read mode, take one frame, close it, open it again in the wanted mode. This
    cleared every hang after a mode switch without a replug (measured, 23 of 23), but not the hang after the first
    reboot (the only one where it was tried, with both SDKs).
-4. If that does not help: unplug USB and power (or switch off the 12 V and the USB power together). Do not reboot the
+4. If that does not help: unplug the USB cable for about 10 s; the 12 V can stay in (measured once, after a reboot).
+   Unplugging USB and power also works. Do not reboot the
    PC to fix it: that does not clear it and gives the hang on a healthy camera.
 
 ### Reproduced: `CloseQHYCCD` and a change of read mode (measured, 26 Nov)
@@ -676,7 +679,13 @@ Three reboots of this PC while the camera kept its 12 V and USB power, each foll
 - The camera came back at the boot as `1618:c297` with its firmware still loaded, so it never lost power.
 - After the first reboot nothing cleared it: a reopen and the other read mode with SDK 25.6.16.15, mode 1 and then 0
   with SDK 25.9.29.10 (both all zeros, so unlike the hang after a mode switch), and `usbreset` (the kernel logged the
-  reset). Only a power cycle of the camera did, every time.
+  reset). A power cycle of the camera did, every time.
+- After the third reboot (measured): `CancelQHYCCDExposingAndReadout` returned 0, but the two frames after it were all
+  zeros after 64.5 s (open 65.3 s, `cancel.py`). Then Tim unplugged only the USB cable for 9 s, with the 12 V left in:
+  the camera came back as `1618:c297` without a firmware reload, opened in 3.3 s and gave 3 good frames
+  (`usb_only_replug.out`). So cutting the USB power is enough (one test). At the telescope this could be done remotely
+  with a USB hub whose power supply is switched (one that does not take power from the upstream port when its supply is
+  off) or with port power switching that really cuts VBUS (not tested there).
 - So a reset of the USB host during a reboot, without a power cycle of the camera, puts it into the state seen at the
   telescope (inferred; which part of the reboot does it was not tested). A `usbreset` of the device alone does not
   (see [USB tests](#usb-tests)).

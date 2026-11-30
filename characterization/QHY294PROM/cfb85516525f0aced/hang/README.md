@@ -17,7 +17,8 @@ started from, the Python scripts to the current folder.
 - `scripts/telescope_episodes.py LOG`: finds slow readouts in a pyobs log; `telescope/episodes.txt` is its output
   for the frontend log (QHY lines only, from Feb 2025 to Mar 2026).
 - `2026-11-30/`: reboot, kill and second-process tests of 30 Nov. `frames.py SDK N` (open, N frames, normal close;
-  `clean_prereboot.out`, `clean_postreboot.out`, `postreboot.out`), `killee.py` and `killloop.sh SDK CYCLES`
+  `clean_prereboot.out`, `clean_postreboot.out`, `postreboot.out`, `usb_only_replug.out`), `cancel.py SDK`
+  (`cancel.out`), `killee.py` and `killloop.sh SDK CYCLES`
   (`killloop.log`), `intruder.py SDK STAGES...` with `intruder_main.py` (`intruder*.jsonl`), `hang_1130/` (outputs of
   the recovery attempts after the first reboot), `frontend_boots.txt` (boots of the telescope PC).
 - `logs/hang_2026-11-26_1247/`: `lsusb`, kernel log and outputs of the first reproduced hang.
