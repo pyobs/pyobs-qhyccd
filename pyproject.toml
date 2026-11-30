@@ -60,7 +60,7 @@ select = ["E", "F", "W", "I", "UP", "G"]
 
 [tool.pyrefly]
 python-version = "3.11"
-project-excludes = ["pyobs_qhyccd/gui.py"]
+project-excludes = ["pyobs_qhyccd/gui.py", "characterization/**/hang/**"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "strict"
