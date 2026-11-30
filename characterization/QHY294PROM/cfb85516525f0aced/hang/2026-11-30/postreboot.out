@@ -1,0 +1,13 @@
+-- qhyccd.cpp param
+QHYCCD|QHYCCD.CPP|InitQHYCCDResource()|START
+QHYCCD|QHYCCD.CPP|InitQHYCCDResource|auto_detect_camera:false,call InitQHYCCDResourceInside
+QHYCCD|QHYCCD.CPP|InitQHYCCDResourceInside|START
+QHYCCD|QHYCCD.CPP|libusb_version 1.0.30.12037
+QHYCCD|QHYCCD.CPP|libusb_init(libqhyccd_context) called...
+QHYCCD|QHYCCD.CPP|InitQHYCCDResourceInside|numdev set to 0
+QHYCCD|QHYCCD.CPP|InitQHYCCDResourceInside|END
+************************** config file path  25.6.16.15 svn: 15270  ************************************
+QHYCCD|QHYCCD.CPP|InitQHYCCDResource|Load ini filePath = /home/husser/code/pyobs/pyobs-qhyccd  fileName = qhyccd.ini
+START 1 1796034646.582
+ERR Empty frame (all pixels zero): the camera hangs, unplug USB and power.
+FRAME 1 1796034711.227 took=64.6 mean=0.0 ok=False

@@ -36,9 +36,11 @@ checked separately) or **from the SDK**. All numbers are for this unit.
   down to 5 ms; times of 1 ms and shorter carry about 0.1 ms of extra signal at most.
 - **Full well:** the ADC clips at 65535 ADU before the pixels saturate (linear to 64000 ADU, no roll-off). The range
   above the bias is 58 ke- at gain 0 in mode 0 and 18 ke- in mode 1; the true full well is at least that (inferred).
-- **Camera hang:** reproduced with `CloseQHYCCD` followed by opening in the other read mode (about 3% per switch);
-  opening in the other mode and back clears it without a replug. At the telescope most hangs started in a running
-  session without either, about one per 3000 exposures; that trigger is not reproduced (see
+- **Camera hang:** reproduced in two ways. `CloseQHYCCD` followed by opening in the other read mode (about 3% per
+  switch), cleared by opening in the other mode and back. And a reboot of the PC while the camera stays powered (3 of
+  3), where the first open takes about 65 s and only a power cycle of the camera clears it. At the telescope most hangs
+  started in a running session without either, about one per 3000 exposures; that trigger is not reproduced, not in
+  13721 frames over 70 h with the telescope settings and not by pulling the 12 V plug during exposures and readouts (see
   [Camera hang](#camera-hang-with-empty-frames-open-problem)).
 - **Not measured:** the bias noise at gains 1000 to 1400 (where the conversion gain switches in mode 0).
 
@@ -629,12 +631,15 @@ The script no longer calls `CloseQHYCCD` (only with `QHYCCD_CALL_CLOSE=1`), like
 ### What to do when it hangs
 
 1. Signs: a readout takes about 60 s longer than the exposure. In mode 0 the frame is all zeros, in mode 1 it has a mean
-   of about 1.6 ADU instead of the bias level (not all zeros, so a check for zeros alone misses it).
+   of about 1.6 ADU instead of the bias level (not all zeros, so a check for zeros alone misses it). After a reboot of
+   the PC the open itself already takes about 65 s instead of about 3 s, and mode 1 is all zeros too.
 2. Note the time, the read mode and what ran before (which process, which read mode, whether it ended with
-   `CloseQHYCCD`), and save `lsusb` and `journalctl -k`.
+   `CloseQHYCCD`, whether the PC was rebooted), and save `lsusb` and `journalctl -k`.
 3. Close the camera and open it in the other read mode, take one frame, close it, open it again in the wanted mode. This
-   cleared every hang in the tests below without a replug (measured, 23 of 23, all of them after a mode switch).
-4. Only if that does not help: unplug USB and power.
+   cleared every hang after a mode switch without a replug (measured, 23 of 23), but not the hang after the first
+   reboot (the only one where it was tried, with both SDKs).
+4. If that does not help: unplug USB and power (or switch off the 12 V and the USB power together). Do not reboot the
+   PC to fix it: that does not clear it and gives the hang on a healthy camera.
 
 ### Reproduced: `CloseQHYCCD` and a change of read mode (measured, 26 Nov)
 
@@ -657,13 +662,45 @@ off (scripts and logs in [hang/](hang/)):
   runs, so this is open.
 - The kernel log showed no USB events, and the device stayed `1618:c297` (no firmware reload).
 
-### Other tests without a hang (26 and 27 Nov)
+### Reproduced: reboot of the PC with the camera powered (measured, 30 Nov)
+
+Three reboots of this PC while the camera kept its 12 V and USB power, each followed by the hang (logs in
+[hang/2026-11-30/](hang/2026-11-30/)):
+
+| Reboot | Before | After the reboot |
+|---|---|---|
+| 10:02 | `powerpull.py` stopped with Ctrl+C at 09:52 (it did not log its end) | open over 24 s (killed), then open 65 s, frame all zeros after 64.6 s |
+| 11:28 | the second-process test below, main process stopped with Ctrl+C | open about 66 s, frame all zeros after 64.6 s |
+| 11:37 | clean: power cycled, open 3.3 s, 5 good frames, normal close, no process left | open 65.4 s, frame all zeros after 64.7 s |
+
+- The camera came back at the boot as `1618:c297` with its firmware still loaded, so it never lost power.
+- After the first reboot nothing cleared it: a reopen and the other read mode with SDK 25.6.16.15, mode 1 and then 0
+  with SDK 25.9.29.10 (both all zeros, so unlike the hang after a mode switch), and `usbreset` (the kernel logged the
+  reset). Only a power cycle of the camera did, every time.
+- So a reset of the USB host during a reboot, without a power cycle of the camera, puts it into the state seen at the
+  telescope (inferred; which part of the reboot does it was not tested). A `usbreset` of the device alone does not
+  (see [USB tests](#usb-tests)).
+
+### Other tests without a hang (26 to 30 Nov)
 
 - `coolstress.py`, one process in mode 0, exposures of 1 ms to 30 s, cooler phases changing every 2 to 8 min: 804 frames
   with all SDK calls under one lock and 726 without a lock (poller writing the PWM every second): no hang.
 - `longrun.py`, one process in mode 0 like the module at the telescope (full image, binning 2x2/4x4/1x1, 0 to 45 s,
   setpoint -5 °C, all calls locked): 5560 frames in 15.6 h, no hang (stopped by hand). At the telescope rate (below)
   about 1.8 hangs were expected, and zero happens by chance in about 16% of runs, so this does not rule it out.
+- `longrun2.py`, the same with the telescope settings: SDK 25.6.16.15 (copied from the telescope PC, same md5), gain
+  1600, offset 15, window 4212x2850 with overscan, exposures of 0 to 300 s (390 darks of 300 s), binning 2x2 (10308),
+  4x4 (3116) and 1x1 (297), setpoint -5 °C (PWM about 37% after cooling down). 13721 frames in 70.5 h (27 Nov 11:18 to
+  30 Nov 09:48), no hang, no readout more than 1.4 s longer than the exposure. At the telescope rate about 4.6 hangs were
+  expected; zero happens by chance in about 1% of runs (Poisson, assuming the rate goes with the number of exposures).
+  So the SDK version, the gain, the overscan window and long darks are very likely not enough on their own (inferred).
+  The 12 V was unplugged for the first 8 min.
+- `killloop.sh` (30 Nov, SDK 25.6.16.15): a process taking 2 s frames, killed with SIGKILL 0 to 2.8 s after a frame
+  started, then the next process: 44 kills (28 during the exposure, 16 at or after the readout), the next first frame
+  good every time. The open right after a kill sometimes found no camera (6 times); a retry 3 s later worked.
+- `intruder.py` (30 Nov, SDK 25.6.16.15): while `intruder_main.py` took 0 to 5 s frames, a second process every 10 s
+  ran `InitQHYCCDResource`, `ScanQHYCCD`, `GetQHYCCDId`, `ReleaseQHYCCDResource` (60 times), then the same with
+  `OpenQHYCCD` and `CloseQHYCCD` on the open camera (34 times): 327 frames, none bad.
 
 ### At the telescope (frontend.log, Feb 2025 to Mar 2026)
 
@@ -689,13 +726,32 @@ The pyobs log has no check for empty frames, so a hang shows up as a readout mor
   (the hang lasting across the restart because the camera was not power cycled, or `CloseQHYCCD` at the shutdown; the
   log cannot tell).
 - The first bad exposure had any parameter: 0 to 300 s, open or closed shutter, binning 2x2 or 4x4.
+- The telescope PC booted 90 times from 14 Aug 2025 to Mar 2026 (`hang/2026-11-30/frontend_boots.txt`). 22 boots came
+  within 2 h after the start of an episode, so it was often rebooted to fix a hang; by the reboot test above that cannot
+  work and keeps the camera hung (inferred). Only 2 boots were followed by an episode within 2 h (one 3 min later, on
+  28 Oct 2025), but after a boot in the day the first exposure can be hours later, so the log cannot tell how often a
+  boot started a hang.
 
-So the hang at the telescope has a second trigger that was not reproduced here. Differences to the tests that are still
-open: the SDK version, the gain (1600 is where the conversion gain switches, see the summary) and offset, the overscan
-in the window, exposures of 300 s, and the cabling. Since the USB link stayed up, a loose 12 V connector while the
-telescope moves is a candidate: the camera runs on USB power without the 12 V supply (seen on 27 Nov, when it took
-frames for 8 min with the 12 V unplugged), so a short drop of the 12 V would not show up in the kernel log (inferred,
-not tested).
+So the hang at the telescope has a second trigger that was not reproduced here: the mid-session episodes started hours
+to days after the last boot, and the reboot test explains only why restarts did not help. The SDK version, the gain,
+the overscan window and long darks were tested in the 70 h run without a hang; the cabling and the telescope PC and
+hub were not. Since the USB link stayed up, a loose 12 V connector while the telescope moves was a candidate: the
+camera runs on USB power without the 12 V supply (seen on 27 Nov, when it took frames for 8 min with the 12 V
+unplugged), so a short drop of the 12 V would not show up in the kernel log. The test below did not support this.
+
+### 12 V pulled during exposures (measured, 30 Nov)
+
+`powerpull.py` (like `longrun2.py`, but exposures of 0, 2 and 5 s in binning 1x1 and 2x2, the cooler read every 0.5 s
+between frames) ran while Tim pulled the 12 V plug of the camera and plugged it in again, 7 times for 3 to 8 s, and
+once for a few minutes during a 300 s dark of `longrun2.py`:
+
+- 66 frames, none empty, late or low. The pulls hit exposures as well as the readouts of three frames (the readout
+  takes about 0.7 s). The kernel log showed no USB events and the device stayed `1618:c297`.
+- The camera did not notice the pulls apart from the cooler: within 3 s of a pull the temperature rose by about 1 °C and
+  the PWM went up (from 36% to 58% in the first pull). So the TEC runs on the 12 V only, and the cooler readings
+  mark a pull.
+- So a clean loss of the 12 V does not give the hang. Not tested: a contact bouncing much faster than by hand, a 12 V
+  that sags instead of dropping, a moving or loose USB cable, and the USB hub and PC at the telescope.
 
 ### USB tests
 
@@ -714,8 +770,11 @@ On the healthy camera (26 Nov, camera on a root port of the PC, measured):
 ## Not measured yet
 
 - **The switch gain to 1** (known to 10: mode 1 at 200, mode 0 at 1600).
-- **The mid-session hang:** a long run with the telescope settings (SDK 25.6.16.15, gain 1600, offset 2, 300 s darks)
-  for several days.
+- **The mid-session hang:** 70 h with the telescope settings, the 12 V pull test, killed processes and a second process
+  touching the camera gave nothing. Left: offset 2 and gain 2 or 2500, the USB cable moving or loose, and the telescope
+  PC and its USB hub (for example this camera at the telescope, or the telescope camera here).
+- **Which part of a reboot gives the hang:** for example unbinding and binding the xHCI controller, or a suspend, with
+  the camera powered. A hang after one of these while the PC runs would be a candidate for the mid-session hang.
 - **Sensor temperature during long darks:** log it from a second process or between frames (the readings after the 900 s
   darks are wrong).
 - **Temperature below -13 °C:** not reachable at about 20 °C ambient (see [Cooling](#cooling-and-the-power-supply)).
