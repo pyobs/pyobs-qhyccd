@@ -152,9 +152,9 @@ async def test_set_cooling_hardware_off_writes_pwm_zero_and_publishes_disabled()
     assert (state.setpoint, state.power, state.enabled) == (None, 50, False)
 
 
-def _driver_with(cooler: float, pwm: float) -> MagicMock:
+def _driver_with(cooler: float, pwm: float, temperature: float = 0.0) -> MagicMock:
     driver = MagicMock()
-    values = {Control.CONTROL_COOLER: cooler, Control.CONTROL_CURPWM: pwm}
+    values = {Control.CONTROL_COOLER: cooler, Control.CONTROL_CURPWM: pwm, Control.CONTROL_CURTEMP: temperature}
     driver.get_param.side_effect = lambda control: values.get(control, 0.0)
     return driver
 
@@ -227,7 +227,6 @@ async def test_cooling_state_is_saved_for_the_next_process(saved: dict[str, Any]
     driver = MagicMock()
     driver.get_param.return_value = 5.0
     camera._driver = driver
-    camera._current_temperature = 5.0
 
     await camera.set_cooling(True, -10.0, ramp=False)
     assert await camera._load_cooling() == {"commanded": -10.0, "setpoint": -10.0}
@@ -258,10 +257,9 @@ async def test_publish_cooling_reports_commanded_setpoint_and_target() -> None:
 @pytest.mark.asyncio
 async def test_ramp_starts_from_sensor_temperature_and_steps_down() -> None:
     camera = QHYCCDCamera()
-    driver = _driver_with(-100.0, 0.0)  # idle camera
+    driver = _driver_with(-100.0, 0.0, temperature=3.0)  # idle camera, temperature not polled yet
     camera._driver = driver
     camera._cooling_off = True
-    camera._current_temperature = 3.0
     await camera.set_cooling(True, 1.0)
 
     await camera._cooling_tick()  # enables at the sensor temperature, then steps once
@@ -272,11 +270,23 @@ async def test_ramp_starts_from_sensor_temperature_and_steps_down() -> None:
 
 
 @pytest.mark.asyncio
+async def test_ramp_does_not_start_if_the_temperature_cannot_be_read() -> None:
+    camera = QHYCCDCamera()
+    driver = _driver_with(-100.0, 0.0, temperature=float(0xFFFFFFFF))
+    camera._driver = driver
+    camera._cooling_off = True
+    await camera.set_cooling(True, 1.0)
+
+    with pytest.raises(ValueError):
+        await camera._cooling_tick()
+    driver.set_param.assert_not_called()
+
+
+@pytest.mark.asyncio
 async def test_ramp_continues_from_the_setpoint_the_camera_reports() -> None:
     camera = QHYCCDCamera()
     driver = _driver_with(-4.0, 100.0)  # cooler left at -4 degC by an earlier session
     camera._driver = driver
-    camera._current_temperature = -3.5
     await camera.set_cooling(True, -6.0)
 
     await camera._cooling_tick()
@@ -587,7 +597,6 @@ async def test_disconnected_camera_is_opened_again_without_a_reset(monkeypatch: 
     camera, old, fake = _camera_with_failing_readout(monkeypatch, None)
     monkeypatch.setattr(qhyccdcamera, "is_close_patched", lambda: True)
     monkeypatch.setattr(qhyccdcamera, "_RECONNECT_DELAY", 0.0)
-    camera._current_temperature = 5.0
 
     fake.fail = ValueError("No camera found.")  # still unplugged
     await camera._reconnect(old)

@@ -403,7 +403,6 @@ class QHYCCDCamera(
             temperature = float(driver.get_param(Control.CONTROL_CURTEMP))
             if temperature <= commanded + _TAKEOVER_TOLERANCE:
                 log.info("The cooler was left on at %.1f°C, continuing at %.1f°C.", commanded, temperature)
-                self._current_temperature = temperature
                 return True
             log.warning("The cooler was left on at %.1f°C, but the sensor is at %.1f°C.", commanded, temperature)
         driver.set_param(Control.CONTROL_MANULPWM, 0)
@@ -656,7 +655,15 @@ class QHYCCDCamera(
         return not self._cooling_off, setpoint, round(self._pwm_percent(pwm))
 
     async def _get_sensor_temperature(self) -> float | None:
-        return self._current_temperature if self._driver is not None else None
+        if self._driver is None:
+            return None
+        driver = self._driver
+        # not the last polled value, there is none after the start and an old one after a disconnect
+        temperature = await self._run_blocking_or_raise(lambda: float(driver.get_param(Control.CONTROL_CURTEMP)))
+        if temperature == _PARAM_ERROR:
+            raise ValueError("Could not read the sensor temperature.")
+        self._current_temperature = temperature
+        return temperature
 
     async def _publish_cooling(self, power: int | None, cooler_available: bool) -> None:
         enabled = cooler_available and not self._cooling_off
