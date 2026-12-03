@@ -75,6 +75,9 @@ class QHYCCDCamera(
 
     __module__ = "pyobs_qhyccd"
 
+    # the camera regulates by itself while it is closed (tested on a QHY294PRO-M), and open() takes the cooler over
+    _cooling_survives_restart = True
+
     def __init__(
         self,
         setpoint: float = -10,

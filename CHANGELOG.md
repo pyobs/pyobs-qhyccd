@@ -24,6 +24,8 @@ Entries for releases before this file existed were generated from commit subject
   ramps the cooler to its setpoint. For this, a bug in `CloseQHYCCD` is patched in memory (Linux x86_64 only).
 - Camera module: `reset_on_open` (off by default) resets the USB chip of a QHY294PRO-M when the module starts, which
   clears the hang with empty frames after a reboot of the PC. It switches the cooler off.
+- Camera module: the camera stays cold during `pyobsd restart`, instead of warming up first. Needs pyobs-core 2.37.0,
+  with older ones it warms up as before. `pyobsd restart --warmup` always warms up.
 
 - Cooling: the setpoint is written to `CONTROL_COOLER` (the camera regulates by itself) instead of calling
   `ControlQHYCCDTemp` once per ramp step. `cooling_control="temperature"` keeps the old SDK call and now repeats it
