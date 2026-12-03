@@ -1,0 +1,6 @@
+|QHYCCD|qhyccd.cpp|SetQHYCCDLogLevel start
+start: open 3.1s, frame 1.7s, mean 973.0
+sending 0xDF to /dev/bus/usb/002/005
+  0.00s [('2-7', 'c297', 'QHY294P-V241226', '5')]
+  0.04s no QHY device
+free(): invalid pointer

@@ -1,0 +1,138 @@
+|QHYCCD|qhyccd.cpp|SetQHYCCDLogLevel start
+2026-12-03 13:14:42,433 INFO pyobs_qhyccd.qhyccdcamera: Chip  size:     19.502x13.195 [mm]
+2026-12-03 13:14:42,434 INFO pyobs_qhyccd.qhyccdcamera: Pixel size:     4.630x 4.630 [um]
+2026-12-03 13:14:42,434 INFO pyobs_qhyccd.qhyccdcamera: Image size:     4212x2850
+2026-12-03 13:14:42,434 INFO pyobs_qhyccd.qhyccdcamera: Overscan Area:  4164x10 from 36,10
+2026-12-03 13:14:42,435 INFO pyobs_qhyccd.qhyccdcamera: Effective Area: 4164x2795 from 36,28
+RESULT open 3.4s
+2026-12-03 13:14:42,444 INFO pyobs.mixins.coolingramp: Enabling cooling with a setpoint of 10.00°C.
+RESULT temp 10.0 cooling (True, 10.0, 14)
+2026-12-03 13:15:42,447 INFO pyobs_qhyccd.qhyccdcamera: Set binning to 1x1.
+2026-12-03 13:15:42,448 INFO pyobs_qhyccd.qhyccdcamera: Set window to 4212x2850 (binned 4212x2850) at 0,0.
+2026-12-03 13:15:42,449 INFO pyobs_qhyccd.qhyccdcamera: Starting exposure with closed shutter for 1.00 seconds...
+2026-12-03 13:15:44,160 WARNING pyobs.modules.camera.basecamera: Cannot compute BIASSEC/TRIMSEC: window 4212x2850 at 0,0 has prescan/overscan on both axes (only one axis is supported).
+2026-12-03 13:15:44,160 INFO pyobs_qhyccd.qhyccdcamera: Readout finished.
+RESULT good frame 1.7s mean 971.3
+RESULT Resetting QHY294P-V241226 ... ok
+2026-12-03 13:15:47,295 INFO pyobs_qhyccd.qhyccdcamera: Set binning to 1x1.
+2026-12-03 13:15:47,296 INFO pyobs_qhyccd.qhyccdcamera: Set window to 4212x2850 (binned 4212x2850) at 0,0.
+2026-12-03 13:15:47,297 INFO pyobs_qhyccd.qhyccdcamera: Starting exposure with closed shutter for 1.00 seconds...
+2026-12-03 13:15:52,963 ERROR pyobs_qhyccd.qhyccdcamera: Readout failed (Timed out waiting for QHYCCD SDK call after 5.0s.), the camera may hang.
+2026-12-03 13:15:53,166 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:15:59,173 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:05,175 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:11,178 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:17,180 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:23,184 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:29,188 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:35,191 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:41,195 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:47,198 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:53,202 ERROR pyobs_qhyccd.qhyccdcamera: Error updating cooling.
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccdcamera.py", line 627, in _update_cooling
+    temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/blocking.py", line 76, in _run_blocking_or_raise
+    raise TimeoutError(f"Timed out waiting for QHYCCD SDK call after {timeout}s.")
+TimeoutError: Timed out waiting for QHYCCD SDK call after 5.0s.
+2026-12-03 13:16:53,758 INFO pyobs_qhyccd.qhyccdcamera: Resetting the camera and opening it again...
+2026-12-03 13:16:56,364 INFO pyobs_qhyccd.usbreset: Camera came back 2.6 s after the USB reset.
+2026-12-03 13:17:00,633 WARNING pyobs_qhyccd.qhyccdcamera: Camera opened again after a failed readout.
+RESULT cycle 0 provoked frame 73.3s GrabImageError: <GrabImageError> Readout failed (Timed out waiting for QHYCCD SDK call after 5.0s.). The camera was opened again, the exposure can be repeated.
+RESULT temp after recovery 10.0 cooling (True, 10.0, 0)
+2026-12-03 13:17:00,635 INFO pyobs_qhyccd.qhyccdcamera: Set binning to 1x1.
+2026-12-03 13:17:00,635 INFO pyobs_qhyccd.qhyccdcamera: Set window to 4212x2850 (binned 4212x2850) at 0,0.
+2026-12-03 13:17:00,637 INFO pyobs_qhyccd.qhyccdcamera: Starting exposure with closed shutter for 1.00 seconds...
+2026-12-03 13:17:02,328 WARNING pyobs.modules.camera.basecamera: Cannot compute BIASSEC/TRIMSEC: window 4212x2850 at 0,0 has prescan/overscan on both axes (only one axis is supported).
+2026-12-03 13:17:02,328 INFO pyobs_qhyccd.qhyccdcamera: Readout finished.
+RESULT cycle 0 after frame 1.7s mean 971.3
+2026-12-03 13:17:02,334 INFO pyobs_qhyccd.qhyccdcamera: Set binning to 1x1.
+2026-12-03 13:17:02,334 INFO pyobs_qhyccd.qhyccdcamera: Set window to 4212x2850 (binned 4212x2850) at 0,0.
+2026-12-03 13:17:02,335 INFO pyobs_qhyccd.qhyccdcamera: Starting exposure with closed shutter for 1.00 seconds...
+2026-12-03 13:17:04,091 WARNING pyobs.modules.camera.basecamera: Cannot compute BIASSEC/TRIMSEC: window 4212x2850 at 0,0 has prescan/overscan on both axes (only one axis is supported).
+2026-12-03 13:17:04,092 INFO pyobs_qhyccd.qhyccdcamera: Readout finished.
+RESULT cycle 0 after frame 1.8s mean 971.2
+2026-12-03 13:17:04,098 INFO pyobs_qhyccd.qhyccdcamera: Set binning to 1x1.
+2026-12-03 13:17:04,098 INFO pyobs_qhyccd.qhyccdcamera: Set window to 4212x2850 (binned 4212x2850) at 0,0.
+2026-12-03 13:17:04,099 INFO pyobs_qhyccd.qhyccdcamera: Starting exposure with closed shutter for 1.00 seconds...
+2026-12-03 13:17:05,806 WARNING pyobs.modules.camera.basecamera: Cannot compute BIASSEC/TRIMSEC: window 4212x2850 at 0,0 has prescan/overscan on both axes (only one axis is supported).
+2026-12-03 13:17:05,806 INFO pyobs_qhyccd.qhyccdcamera: Readout finished.
+RESULT cycle 0 after frame 1.7s mean 971.3
+RESULT temp 40s later 9.9 cooling (True, 10.0, 12)
+2026-12-03 13:17:45,817 INFO pyobs.modules.module: Closing connection to server...
+2026-12-03 13:17:45,818 INFO pyobs.background_task: Task _cooling_ramp_loop was cancelled.
+2026-12-03 13:17:45,818 INFO pyobs.background_task: Task _watch_event_loop_lag was cancelled.
+2026-12-03 13:17:45,819 INFO pyobs.background_task: Task _publish_exposure_progress was cancelled.
+2026-12-03 13:17:45,819 INFO pyobs.background_task: Task _update_cooling was cancelled.
+RESULT closed

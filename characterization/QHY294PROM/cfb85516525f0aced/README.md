@@ -640,7 +640,9 @@ The script no longer calls `CloseQHYCCD` (only with `QHYCCD_CALL_CLOSE=1`), like
 3. Close the camera and open it in the other read mode, take one frame, close it, open it again in the wanted mode. This
    cleared every hang after a mode switch without a replug (measured, 23 of 23), but not the hang after the first
    reboot (the only one where it was tried, with both SDKs).
-4. If that does not help: unplug the USB cable for about 10 s; the 12 V can stay in (measured once, after a reboot).
+4. The camera module resets the camera by itself after a failed readout. Without the module, or if that does not help:
+   close everything that uses the camera and run `hang/scripts/fx3reset.py`, or start the module with `reset_on_open` (see [USB reset](#usb-reset-measured-3-dec)). It switches the cooler off.
+5. If that does not help either: unplug the USB cable for about 10 s; the 12 V can stay in (measured once, after a reboot).
    Unplugging USB and power also works. Do not reboot the
    PC to fix it: that does not clear it and gives the hang on a healthy camera.
 
@@ -682,13 +684,30 @@ Three reboots of this PC while the camera kept its 12 V and USB power, each foll
   reset). A power cycle of the camera did, every time.
 - After the third reboot (measured): `CancelQHYCCDExposingAndReadout` returned 0, but the two frames after it were all
   zeros after 64.5 s (open 65.3 s, `cancel.py`). Then Tim unplugged only the USB cable for 9 s, with the 12 V left in:
-  the camera came back as `1618:c297` without a firmware reload, opened in 3.3 s and gave 3 good frames
+  the camera came back as the bootloader `1618:c296`, the PC loaded the firmware again (`c297`), it opened in 3.3 s and
+  gave 3 good frames
   (`usb_only_replug.out`). So cutting the USB power is enough (one test). At the telescope this could be done remotely
   with a USB hub whose power supply is switched (one that does not take power from the upstream port when its supply is
   off) or with port power switching that really cuts VBUS (not tested there).
 - So a reset of the USB host during a reboot, without a power cycle of the camera, puts it into the state seen at the
   telescope (inferred; which part of the reboot does it was not tested). A `usbreset` of the device alone does not
   (see [USB tests](#usb-tests)).
+
+### USB reset (measured, 3 Dec)
+
+The firmware of the USB chip (`QHY294PRO.img`, V241226, the same file on the telescope PC) restarts the chip on the USB
+vendor request 0xDF (found by disassembling it). The camera comes back as the bootloader and the PC loads the firmware
+again. Logs in `hang/2026-12-03/`:
+
+- After a reboot with the camera powered (open 65.3 s, frame all zeros after 64.7 s), the reset cleared the hang: open
+  3.3 s, 5 good frames, no cable or power touched (one test). The mid-session hang at the telescope is not tested.
+- The reset switches the cooler off (10 °C held before, 13.6 °C 40 s after). A new process without a reset leaves it
+  running, but reads the cooler target as -100 and the PWM as 0.
+- It does not work in a process that has the SDK open (`resetreopen.py`): when the camera disconnects, the SDK calls
+  `CloseQHYCCD` by itself and the process aborts. It joins a thread handle that was never set.
+- With that join skipped (`pyobs_qhyccd/sdkpatch.py`), it works in the same process. The camera module recovered from
+  empty frames provoked with `usbreset` (4 of 4, `recover_module.py`) and from a disconnect that was simulated with the
+  reset (4 of 4, `disconnect_module.py`). Not tested: a hang after a reboot or at the telescope, and a pulled cable.
 
 ### Other tests without a hang (26 to 30 Nov)
 

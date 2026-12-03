@@ -1,0 +1,17 @@
+|QHYCCD|qhyccd.cpp|SetQHYCCDLogLevel start
+start: open 3.0s, frame 1.7s, mean 973.1
+sending 0xDF to /dev/bus/usb/002/008
+  0.00s [('2-7', 'c297', 'QHY294P-V241226', '8')]
+  0.04s no QHY device
+  1.34s [('1-12', 'c296', 'WestBridge', '11')]
+  1.45s no QHY device
+  2.55s [('2-7', 'c297', 'QHY294P-V241226', '9')]
+Traceback (most recent call last):
+  File "/home/husser/code/pyobs/pyobs-qhyccd/characterization/QHY294PROM/cfb85516525f0aced/hang/scripts/resetreopen.py", line 43, in <module>
+    driver = open_and_expose(f"cycle {n}")
+  File "/home/husser/code/pyobs/pyobs-qhyccd/characterization/QHY294PROM/cfb85516525f0aced/hang/scripts/resetreopen.py", line 32, in open_and_expose
+    mean = float(driver.get_single_frame().mean())
+                 ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/husser/code/pyobs/pyobs-qhyccd/pyobs_qhyccd/qhyccddriver.py", line 479, in get_single_frame
+    raise ValueError("Could not fetch image data.")
+ValueError: Could not fetch image data.
