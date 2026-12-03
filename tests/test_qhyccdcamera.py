@@ -14,10 +14,29 @@ import numpy as np
 import pytest
 from pyobs.interfaces import IBinning, ICooling, IWindow
 from pyobs.utils.exceptions import GrabImageError
+from pyobs.vfs import VirtualFileSystem
 
 from pyobs_qhyccd import QHYCCDCamera, qhyccdcamera
 from pyobs_qhyccd.blocking import BlockingSdkMixin
 from pyobs_qhyccd.qhyccddriver import EMPTY_FRAME_MESSAGE, Control, EmptyFrameError  # type: ignore
+
+
+@pytest.fixture(autouse=True)
+def saved(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    """Keeps the files that modules write in memory."""
+    files: dict[str, Any] = {}
+
+    async def write_yaml(self: Any, filename: str, data: Any) -> None:
+        files[filename] = data
+
+    async def read_yaml(self: Any, filename: str) -> Any:
+        if filename not in files:
+            raise FileNotFoundError(filename)
+        return files[filename]
+
+    monkeypatch.setattr(VirtualFileSystem, "write_yaml", write_yaml)
+    monkeypatch.setattr(VirtualFileSystem, "read_yaml", read_yaml)
+    return files
 
 
 def test_constructor_defaults() -> None:
@@ -183,6 +202,44 @@ def test_init_cooling_state_keeps_a_cooler_that_was_left_running() -> None:
 
     driver.set_param.assert_not_called()
     assert camera._cooling_off is False
+
+
+@pytest.mark.parametrize(
+    "commanded, temperature, take_over",
+    [(-10.0, -9.8, True), (-10.0, 12.0, False), (None, -9.8, False)],  # still cold, warm (old file), cooler was off
+)
+def test_init_cooling_state_takes_over_a_cold_camera(
+    commanded: float | None, temperature: float, take_over: bool
+) -> None:
+    camera = QHYCCDCamera()
+    driver = MagicMock()
+    driver.get_param.side_effect = {Control.CONTROL_COOLER: -100.0, Control.CONTROL_CURTEMP: temperature}.get
+
+    assert camera._init_cooling_state(driver, commanded) is take_over
+    assert camera._cooling_off is not take_over
+    assert driver.set_param.called is not take_over
+
+
+@pytest.mark.asyncio
+async def test_cooling_state_is_saved_for_the_next_process(saved: dict[str, Any]) -> None:
+    camera = QHYCCDCamera()
+    assert await camera._load_cooling() is None
+    driver = MagicMock()
+    driver.get_param.return_value = 5.0
+    camera._driver = driver
+    camera._current_temperature = 5.0
+
+    await camera.set_cooling(True, -10.0, ramp=False)
+    assert await camera._load_cooling() == {"commanded": -10.0, "setpoint": -10.0}
+
+    await camera.set_cooling(False, 0.0)  # warming up
+    assert await camera._load_cooling() == {"commanded": -10.0, "setpoint": None}
+
+    await camera._set_cooling_hardware(False, None)
+    assert await camera._load_cooling() is None
+
+    saved[camera._cooling_file] = "garbage"
+    assert await camera._load_cooling() is None
 
 
 @pytest.mark.asyncio

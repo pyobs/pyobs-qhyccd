@@ -6,8 +6,8 @@ from pyobs.utils.coolingramp import CoolingRamp
 
 from .qhyccddriver import Control
 
-# GetQHYCCDParam(CONTROL_COOLER) returns the last target that was set, and -100 if none was set since the camera was
-# powered up (measured on a QHY294PRO-M)
+# GetQHYCCDParam(CONTROL_COOLER) returns the last target that this process set, and -100 if it set none, even if the
+# camera is still cooling to the target of an earlier process (measured on a QHY294PRO-M)
 COOLER_UNSET = -99.0
 PWM_MAX = 255.0
 

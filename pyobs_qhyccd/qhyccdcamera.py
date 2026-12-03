@@ -52,9 +52,11 @@ REOPEN_TIMEOUT = 50.0
 RESET_TIMEOUT = 45.0
 UNPLUG = "Unplug USB and power of the camera."
 
-# GetQHYCCDParam(CONTROL_COOLER) returns the last target that was set, and -100 if none was set since the camera was
-# powered up (measured on a QHY294PRO-M)
+# GetQHYCCDParam(CONTROL_COOLER) returns the last target that this process set, and -100 if it set none, even if the
+# camera is still cooling to the target of an earlier process (measured on a QHY294PRO-M)
 _COOLER_UNSET = -99.0
+# a cooler that was left on is taken over if the sensor is at most this much warmer than the saved setpoint
+_TAKEOVER_TOLERANCE = 5.0
 # CONTROL_CURPWM and CONTROL_MANULPWM range
 _PWM_MAX = 255.0
 # GetQHYCCDParam returns this if it fails, which it always does after the camera disconnected
@@ -160,11 +162,13 @@ class QHYCCDCamera(
 
         await BaseCamera.open(self)
 
-        def _connect() -> tuple[int, int]:
+        saved = await self._load_cooling()
+
+        def _connect() -> tuple[int, int, bool]:
             set_log_level(0)
             patch_close()
             self._driver = driver = self._open_driver(self._default_gain, self._default_offset)
-            self._init_cooling_state(driver)
+            take_over = self._init_cooling_state(driver, saved["commanded"] if saved is not None else None)
 
             chip = driver.get_chip_info()
             log.info("Chip  size:     %.3fx%.3f [mm]", chip[0], chip[1])
@@ -175,9 +179,12 @@ class QHYCCDCamera(
             effective = driver.get_effective_area()
             log.info("Effective Area: %dx%d from %d,%d", effective[2], effective[3], effective[0], effective[1])
 
-            return chip[2], chip[3]
+            return chip[2], chip[3], take_over
 
-        full_width, full_height = await self._run_blocking_or_raise(_connect)
+        full_width, full_height, take_over = await self._run_blocking_or_raise(_connect)
+        if take_over and saved is not None:
+            # ramps from the sensor temperature
+            await self.set_cooling(saved["setpoint"] is not None, saved["setpoint"] or 0.0)
         self._window = (0, 0, full_width, full_height)
 
         # publish static capabilities
@@ -336,17 +343,69 @@ class QHYCCDCamera(
             return f"Restart the module, which resets the camera. If that does not help: {UNPLUG}"
         return f"Restart the module with reset_on_open set to true. If that does not help: {UNPLUG}"
 
-    def _init_cooling_state(self, driver: QHYCCDDriver) -> None:
+    @property
+    def _cooling_file(self) -> str:
+        """VFS path of the saved cooling state. Computed lazily, the module name depends on comm."""
+        return f"/pyobs/modules/{self.name or 'qhyccd'}/cooling.yaml"
+
+    async def _load_cooling(self) -> dict[str, float | None] | None:
+        """Read what _save_cooling() wrote, or None if the cooler was off or nothing usable was saved."""
+        try:
+            state = await self.vfs.read_yaml(self._cooling_file)
+            if state["commanded"] is None:
+                return None
+            setpoint = state["setpoint"]
+            return {
+                "commanded": float(state["commanded"]),
+                "setpoint": float(setpoint) if setpoint is not None else None,
+            }
+        except FileNotFoundError:
+            return None
+        except Exception as e:
+            log.warning("Could not read the cooling state from %s: %s", self._cooling_file, e)
+            return None
+
+    async def _save_cooling(self, commanded: float | None) -> None:
+        """Save the cooling state, since a new process cannot read it from the camera. A failure is only logged.
+
+        Args:
+            commanded: Setpoint that the camera has now, None if the cooler is off.
+        """
+        # where a running ramp ends, None if it warms up and switches the cooler off
+        setpoint = self._cooling_target[1] if self._cooling_target is not None else commanded
+        try:
+            await self.vfs.write_yaml(self._cooling_file, {"commanded": commanded, "setpoint": setpoint})
+        except Exception as e:
+            log.warning("Could not write the cooling state to %s: %s", self._cooling_file, e)
+
+    def _init_cooling_state(self, driver: QHYCCDDriver, commanded: float | None = None) -> bool:
         """Find out whether the cooler was left running (blocking).
 
-        The camera reports the last cooler target it was given, and -100 if none. Without a target the cooler is idle,
-        and PWM 0 is written so that CONTROL_CURPWM reads a defined value (it reads garbage until a PWM was set).
+        The camera keeps cooling to its last target when the process ends, but a new process cannot read that target. If
+        one was saved and the sensor is still cold, the cooler is taken over. Otherwise it is switched off with PWM 0,
+        which also makes CONTROL_CURPWM read a defined value (it reads garbage until a PWM was set).
+
+        Args:
+            driver: The open camera.
+            commanded: Saved setpoint of the cooler, None if it was off or is not known.
+
+        Returns:
+            Whether the caller has to continue the saved cooling.
         """
         if not driver.is_control_available(Control.CONTROL_COOLER):
-            return
-        if float(driver.get_param(Control.CONTROL_COOLER)) <= _COOLER_UNSET:
-            driver.set_param(Control.CONTROL_MANULPWM, 0)
-            self._cooling_off = True
+            return False
+        if float(driver.get_param(Control.CONTROL_COOLER)) > _COOLER_UNSET:
+            return False
+        if commanded is not None:
+            temperature = float(driver.get_param(Control.CONTROL_CURTEMP))
+            if temperature <= commanded + _TAKEOVER_TOLERANCE:
+                log.info("The cooler was left on at %.1f°C, continuing at %.1f°C.", commanded, temperature)
+                self._current_temperature = temperature
+                return True
+            log.warning("The cooler was left on at %.1f°C, but the sensor is at %.1f°C.", commanded, temperature)
+        driver.set_param(Control.CONTROL_MANULPWM, 0)
+        self._cooling_off = True
+        return False
 
     async def reset(self, **kwargs: Any) -> None:
         """Reset gain and offset to their configured defaults."""
@@ -552,6 +611,9 @@ class QHYCCDCamera(
         if enabled:
             self._wanted_setpoint = setpoint
         await CoolingRampMixin.set_cooling(self, enabled, setpoint, **kwargs)
+        # a new target for a cooler that is on (everything else is saved when it is written to the camera)
+        if self._cooling_target is not None and self._cooling_commanded is not None:
+            await self._save_cooling(self._cooling_commanded)
 
     def _commanded_setpoint(self) -> float:
         """Setpoint last written to the camera, or the configured one if nothing was written yet."""
@@ -575,6 +637,7 @@ class QHYCCDCamera(
         else:
             # PWM 0 stops the cooler, and a later setpoint takes over again (measured on a QHY294PRO-M)
             await self._run_blocking_or_raise(lambda: driver.set_param(Control.CONTROL_MANULPWM, 0))
+        await self._save_cooling(setpoint if enabled else None)
 
     async def _get_cooling_hardware(self) -> tuple[bool, float | None, int | None]:
         if self._driver is None:

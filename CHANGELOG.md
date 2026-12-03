@@ -31,9 +31,12 @@ Entries for releases before this file existed were generated from commit subject
 - The park-and-ramp-back workaround for a cooler PWM above 250 is now off by default (`pwm_wrap_workaround=True` turns
   it on). On a QHY294PRO-M with a 5 A supply a PWM of 255 for minutes did no harm; the collapse seen earlier came
   from a 1.5 A supply. Use a supply that can deliver the current of the cooler.
-- The camera's setpoint is read back (`GetQHYCCDParam(CONTROL_COOLER)`), so a ramp after a restart of the module
-  starts from the real setpoint. The cooler drive level is clamped to 0 to 255, and on connect PWM 0 is written to an
-  idle camera so that it reads a defined value (it reads garbage until a PWM was set).
+- Camera module: a cooler that was left on, e.g. after a crash, is taken over when the module starts. Before, it was
+  switched off, since a new process cannot read the setpoint from the camera. The module now saves it in
+  `/pyobs/modules/<module name>/cooling.yaml`. If the sensor is more than 5 degC above the saved setpoint, the cooler is
+  still switched off.
+- The cooler drive level is clamped to 0 to 255, and on connect PWM 0 is written to an idle camera so that it reads a
+  defined value (it reads garbage until a PWM was set).
 - GUI: a read mode selector (the camera is opened again in the chosen mode; refused while the cooler is on), gain and
   offset spin boxes with the ranges from the SDK, and a cooler control with target, current temperature and drive level
   (setpoint written to `CONTROL_COOLER` and ramped at 1 degC/min, with a warm-up offer on close, like asi-gui). The window

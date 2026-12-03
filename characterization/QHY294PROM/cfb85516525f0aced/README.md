@@ -702,7 +702,8 @@ again. Logs in `hang/2026-12-03/`:
 - After a reboot with the camera powered (open 65.3 s, frame all zeros after 64.7 s), the reset cleared the hang: open
   3.3 s, 5 good frames, no cable or power touched (one test). The mid-session hang at the telescope is not tested.
 - The reset switches the cooler off (10 °C held before, 13.6 °C 40 s after). A new process without a reset leaves it
-  running, but reads the cooler target as -100 and the PWM as 0.
+  running, but reads the cooler target as -100 and the PWM as 0. The camera regulates by itself: after a process ended
+  while cooling down at full power, the sensor still settled at the target (`cooler_new_process.out`).
 - It does not work in a process that has the SDK open (`resetreopen.py`): when the camera disconnects, the SDK calls
   `CloseQHYCCD` by itself and the process aborts. It joins a thread handle that was never set.
 - With that join skipped (`pyobs_qhyccd/sdkpatch.py`), it works in the same process. The camera module recovered from
