@@ -1,0 +1,20 @@
+
+Bus 002 Device 003: ID 1618:c297 QHYCCD QHY294P-V241226
+Negotiated speed: SuperSpeed (5Gbps)
+Device Descriptor:
+  bLength                18
+  bDescriptorType         1
+  bcdUSB               3.00
+  bDeviceClass            0 [unknown]
+  bDeviceSubClass         0 [unknown]
+  bDeviceProtocol         0 
+  bMaxPacketSize0         9
+  idVendor           0x1618 QHYCCD
+  idProduct          0xc297 QHY294P-V241226
+  bcdDevice            0.00
+  iManufacturer           1 QHYCCD
+  iProduct                2 QHY294P-V241226
+  iSerial                 0 
+  bNumConfigurations      1
+  Configuration Descriptor:
+    bLength                 9

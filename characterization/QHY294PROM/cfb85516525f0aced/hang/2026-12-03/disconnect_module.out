@@ -1,0 +1,46 @@
+|QHYCCD|qhyccd.cpp|SetQHYCCDLogLevel start
+2026-12-03 13:12:43,443 INFO pyobs_qhyccd.qhyccdcamera: Chip  size:     19.502x13.195 [mm]
+2026-12-03 13:12:43,443 INFO pyobs_qhyccd.qhyccdcamera: Pixel size:     4.630x 4.630 [um]
+2026-12-03 13:12:43,443 INFO pyobs_qhyccd.qhyccdcamera: Image size:     4212x2850
+2026-12-03 13:12:43,444 INFO pyobs_qhyccd.qhyccdcamera: Overscan Area:  4164x10 from 36,10
+2026-12-03 13:12:43,444 INFO pyobs_qhyccd.qhyccdcamera: Effective Area: 4164x2795 from 36,28
+2026-12-03 13:12:43,449 INFO pyobs.mixins.coolingramp: Enabling cooling with a setpoint of 12.00°C.
+RESULT cooling 10.7 (True, 12.0, 8)
+RESULT open
+Camera came back 2.6 s after the USB reset.
+2026-12-03 13:13:33,193 ERROR pyobs_qhyccd.qhyccdcamera: The camera does not respond, it was probably disconnected. Opening it again...
+RESULT disconnected and back, temp 10.9
+2026-12-03 13:13:35,302 INFO pyobs_qhyccd.qhyccdcamera: Camera is connected again.
+2026-12-03 13:13:35,303 INFO pyobs.mixins.coolingramp: Enabling cooling with a setpoint of 12.00°C (ramping).
+RESULT still alive after 10 s, temp 12.3
+2026-12-03 13:13:45,032 INFO pyobs_qhyccd.qhyccdcamera: Set binning to 1x1.
+2026-12-03 13:13:45,032 INFO pyobs_qhyccd.qhyccdcamera: Set window to 4212x2850 (binned 4212x2850) at 0,0.
+2026-12-03 13:13:45,034 INFO pyobs_qhyccd.qhyccdcamera: Starting exposure with closed shutter for 1.00 seconds...
+2026-12-03 13:13:46,753 WARNING pyobs.modules.camera.basecamera: Cannot compute BIASSEC/TRIMSEC: window 4212x2850 at 0,0 has prescan/overscan on both axes (only one axis is supported).
+2026-12-03 13:13:46,753 INFO pyobs_qhyccd.qhyccdcamera: Readout finished.
+RESULT frame 0 1.7s mean 971.4
+2026-12-03 13:13:46,759 INFO pyobs_qhyccd.qhyccdcamera: Set binning to 1x1.
+2026-12-03 13:13:46,759 INFO pyobs_qhyccd.qhyccdcamera: Set window to 4212x2850 (binned 4212x2850) at 0,0.
+2026-12-03 13:13:46,760 INFO pyobs_qhyccd.qhyccdcamera: Starting exposure with closed shutter for 1.00 seconds...
+2026-12-03 13:13:48,477 WARNING pyobs.modules.camera.basecamera: Cannot compute BIASSEC/TRIMSEC: window 4212x2850 at 0,0 has prescan/overscan on both axes (only one axis is supported).
+2026-12-03 13:13:48,477 INFO pyobs_qhyccd.qhyccdcamera: Readout finished.
+RESULT frame 1 1.7s mean 971.4
+2026-12-03 13:13:48,484 INFO pyobs_qhyccd.qhyccdcamera: Set binning to 1x1.
+2026-12-03 13:13:48,484 INFO pyobs_qhyccd.qhyccdcamera: Set window to 4212x2850 (binned 4212x2850) at 0,0.
+2026-12-03 13:13:48,484 INFO pyobs_qhyccd.qhyccdcamera: Starting exposure with closed shutter for 1.00 seconds...
+2026-12-03 13:13:50,229 WARNING pyobs.modules.camera.basecamera: Cannot compute BIASSEC/TRIMSEC: window 4212x2850 at 0,0 has prescan/overscan on both axes (only one axis is supported).
+2026-12-03 13:13:50,229 INFO pyobs_qhyccd.qhyccdcamera: Readout finished.
+RESULT frame 2 1.8s mean 971.4
+2026-12-03 13:13:50,236 INFO pyobs_qhyccd.qhyccdcamera: Set binning to 1x1.
+2026-12-03 13:13:50,236 INFO pyobs_qhyccd.qhyccdcamera: Set window to 4212x2850 (binned 4212x2850) at 0,0.
+2026-12-03 13:13:50,236 INFO pyobs_qhyccd.qhyccdcamera: Starting exposure with closed shutter for 1.00 seconds...
+2026-12-03 13:13:51,957 WARNING pyobs.modules.camera.basecamera: Cannot compute BIASSEC/TRIMSEC: window 4212x2850 at 0,0 has prescan/overscan on both axes (only one axis is supported).
+2026-12-03 13:13:51,958 INFO pyobs_qhyccd.qhyccdcamera: Readout finished.
+RESULT frame 3 1.7s mean 971.4
+RESULT cooling 11.8 (True, 12.0, 11) None
+2026-12-03 13:14:36,968 INFO pyobs.modules.module: Closing connection to server...
+2026-12-03 13:14:36,969 INFO pyobs.background_task: Task _cooling_ramp_loop was cancelled.
+2026-12-03 13:14:36,969 INFO pyobs.background_task: Task _watch_event_loop_lag was cancelled.
+2026-12-03 13:14:36,969 INFO pyobs.background_task: Task _publish_exposure_progress was cancelled.
+2026-12-03 13:14:36,970 INFO pyobs.background_task: Task _update_cooling was cancelled.
+RESULT closed

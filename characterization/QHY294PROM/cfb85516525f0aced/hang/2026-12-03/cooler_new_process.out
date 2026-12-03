@@ -1,0 +1,27 @@
+# cool to 10, stop after 15 s
+14:37:03 target 10.0 pwm 0 temp 19.3
+14:37:08 target 10.0 pwm 255 temp 18.9
+14:37:13 target 10.0 pwm 255 temp 15.9
+14:37:18 target 10.0 pwm 245 temp 14.5
+# new process, writes nothing
+14:37:23 target -100.0 pwm 0 temp 12.5
+14:37:28 target -100.0 pwm 0 temp 11.4
+14:37:33 target -100.0 pwm 0 temp 9.8
+14:37:38 target -100.0 pwm 0 temp 9.0
+14:37:43 target -100.0 pwm 0 temp 8.1
+14:37:48 target -100.0 pwm 0 temp 7.8
+14:37:53 target -100.0 pwm 0 temp 7.9
+14:37:58 target -100.0 pwm 0 temp 8.4
+14:38:03 target -100.0 pwm 0 temp 8.8
+14:38:08 target -100.0 pwm 0 temp 9.3
+14:38:13 target -100.0 pwm 0 temp 9.6
+14:38:18 target -100.0 pwm 0 temp 9.9
+14:38:23 target -100.0 pwm 0 temp 10.0
+14:38:28 target -100.0 pwm 0 temp 10.1
+14:38:33 target -100.0 pwm 0 temp 10.0
+14:38:38 target -100.0 pwm 0 temp 10.0
+14:38:43 target -100.0 pwm 0 temp 10.0
+14:38:48 target -100.0 pwm 0 temp 10.0
+14:38:53 target -100.0 pwm 0 temp 10.0
+14:38:58 target -100.0 pwm 0 temp 10.0
+14:39:03 target -100.0 pwm 0 temp 10.0

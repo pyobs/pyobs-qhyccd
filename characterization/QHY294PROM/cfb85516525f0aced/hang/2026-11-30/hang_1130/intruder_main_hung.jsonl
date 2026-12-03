@@ -1,0 +1,20 @@
+{"event": "start", "seed": 1796031100, "duration": 14400.0, "sdk": "/tmp/claude-1000/-home-husser-code-pyobs/95b137cd-cc61-42ad-acca-b216b70e59ae/scratchpad/sdk256/libqhyccd.so.25.6.16.15", "gain": 1600, "offset": 15, "window": [4212, 2850], "time": "2026-11-30 10:31:40.491"}
+{"event": "info", "read_mode": {"index": 0, "name": "11M MODE", "width": 4164, "height": 2822}, "time": "2026-11-30 10:32:45.832"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 10:32:45.845"}
+{"event": "frame", "n": 1, "exp": 2.0, "bin": 2, "temp": null, "pwm": null, "ok": false, "why": "Empty frame (all pixels zero): the camera hangs, unplug USB ", "took": 64.6, "mean": 0.0, "time": "2026-11-30 10:33:50.483"}
+{"event": "poll", "temp": 1.7, "pwm": 100, "time": "2026-11-30 10:33:50.483"}
+{"event": "hang", "n": 1, "kernel_usb": ["Nov 30 10:29:53 astro144 kernel: audit: type=1400 audit(1796030993.930:219): apparmor=\"DENIED\" operation=\"open\" class=\"file\" profile=\"lsusb\" name=\"/usr/NX/lib/libnxegl.so\" pid=25964 comm=\"lsusb\" requested_mask=\"r\" denied_mask=\"r\" fsuid=1000 ouid=0", "Nov 30 10:31:35 astro144 kernel: audit: type=1400 audit(1796031095.927:227): apparmor=\"DENIED\" operation=\"open\" class=\"file\" profile=\"lsusb\" name=\"/usr/NX/lib/libnxegl.so\" pid=31882 comm=\"lsusb\" requested_mask=\"r\" denied_mask=\"r\" fsuid=1000 ouid=0"], "lsusb": ["Bus 002 Device 003: ID 1618:c297 QHYCCD QHY294P-V241226"], "time": "2026-11-30 10:33:50.510"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 10:33:50.514"}
+{"event": "recover", "how": "retry same handle", "mode": null, "ok": false, "why": "Empty frame (all pixels zero): the camera hangs, unplug USB ", "took": 62.7, "mean": 0.0, "time": "2026-11-30 10:34:53.200"}
+{"event": "poll", "temp": -6.4, "pwm": 100, "time": "2026-11-30 10:34:53.200"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 10:34:55.065"}
+{"event": "recover", "how": "reopen same mode", "mode": 0, "ok": false, "why": "Empty frame (all pixels zero): the camera hangs, unplug USB ", "took": 62.7, "mean": 0.0, "time": "2026-11-30 10:35:57.763"}
+{"event": "poll", "temp": -4.9, "pwm": 44, "time": "2026-11-30 10:35:57.763"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 10:35:59.968"}
+{"event": "recover", "how": "other mode", "mode": 1, "ok": false, "why": "Empty frame (all pixels zero): the camera hangs, unplug USB ", "took": 62.2, "mean": 0.0, "time": "2026-11-30 10:37:02.149"}
+{"event": "poll", "temp": -5.1, "pwm": 51, "time": "2026-11-30 10:37:02.149"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 10:37:05.258"}
+{"event": "recover", "how": "back to mode 0", "mode": 0, "ok": false, "why": "Empty frame (all pixels zero): the camera hangs, unplug USB ", "took": 62.7, "mean": 0.0, "time": "2026-11-30 10:38:07.950"}
+{"event": "stop", "reason": "recovery failed", "time": "2026-11-30 10:38:07.950"}
+{"event": "poll", "temp": -5.1, "pwm": 50, "time": "2026-11-30 10:38:07.951"}
+{"event": "end", "frames": 1, "bad": 1, "time": "2026-11-30 10:38:07.951"}

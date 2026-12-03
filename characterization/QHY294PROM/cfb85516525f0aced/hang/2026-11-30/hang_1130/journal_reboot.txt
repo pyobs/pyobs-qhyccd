@@ -1,0 +1,30 @@
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 sbkeysync[5934]:      from /usr/share/secureboot/updates/dbx/dbxupdate_x64.bin
+Nov 30 10:03:18 astro144 systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+Nov 30 10:03:18 astro144 unattended-upgrade-shutdown[6101]: /usr/share/unattended-upgrades/unattended-upgrade-shutdown:250: PyGIDeprecationWarning: GLib.unix_signal_add is deprecated; use GLibUnix.signal_add instead
+Nov 30 10:03:18 astro144 unattended-upgrade-shutdown[6101]:   GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig,
+Nov 30 10:03:20 astro144 python3[6098]:  * Serving Flask app 'app'
+Nov 30 10:03:20 astro144 python3[6098]:  * Debug mode: off
+Nov 30 10:03:20 astro144 python3[6098]: WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+Nov 30 10:03:20 astro144 python3[6098]:  * Running on all addresses (0.0.0.0)
+Nov 30 10:03:20 astro144 python3[6098]:  * Running on http://127.0.0.1:5763
+Nov 30 10:03:20 astro144 python3[6098]:  * Running on http://127.0.0.1:5763
+Nov 30 10:03:20 astro144 python3[6098]: Press CTRL+C to quit
+Nov 30 10:03:21 astro144 cron[6336]: (CRON) INFO (Running @reboot jobs)

@@ -1,0 +1,986 @@
+{"event": "start", "seed": 1796033463, "duration": 7200.0, "sdk": "/tmp/claude-1000/-home-husser-code-pyobs/95b137cd-cc61-42ad-acca-b216b70e59ae/scratchpad/sdk256/libqhyccd.so.25.6.16.15", "gain": 1600, "offset": 15, "window": [4212, 2850], "time": "2026-11-30 11:11:03.953"}
+{"event": "info", "read_mode": {"index": 0, "name": "11M MODE", "width": 4164, "height": 2822}, "time": "2026-11-30 11:11:07.412"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:11:07.417"}
+{"event": "poll", "temp": 18.2, "pwm": 100, "time": "2026-11-30 11:11:10.117"}
+{"event": "frame", "n": 1, "exp": 2.0, "bin": 1, "temp": 18.2, "pwm": 100, "ok": true, "took": 2.7, "mean": 972.2, "shape": [2850, 4212], "time": "2026-11-30 11:11:10.123"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:11:10.127"}
+{"event": "poll", "temp": 15.6, "pwm": 100, "time": "2026-11-30 11:11:15.712"}
+{"event": "frame", "n": 2, "exp": 5.0, "bin": 1, "temp": 15.6, "pwm": 100, "ok": true, "took": 5.6, "mean": 974.2, "shape": [2850, 4212], "time": "2026-11-30 11:11:15.718"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:11:15.721"}
+{"event": "poll", "temp": 14.8, "pwm": 100, "time": "2026-11-30 11:11:18.404"}
+{"event": "frame", "n": 3, "exp": 2.0, "bin": 2, "temp": 14.8, "pwm": 100, "ok": true, "took": 2.7, "mean": 3888.4, "shape": [1425, 2106], "time": "2026-11-30 11:11:18.405"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:11:18.409"}
+{"event": "poll", "temp": 14.8, "pwm": 100, "time": "2026-11-30 11:11:19.149"}
+{"event": "frame", "n": 4, "exp": 0.0, "bin": 1, "temp": 14.8, "pwm": 100, "ok": true, "took": 0.7, "mean": 971.3, "shape": [2850, 4212], "time": "2026-11-30 11:11:19.155"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:11:19.159"}
+{"event": "poll", "temp": 13.3, "pwm": 100, "time": "2026-11-30 11:11:21.900"}
+{"event": "frame", "n": 5, "exp": 2.0, "bin": 2, "temp": 13.3, "pwm": 100, "ok": true, "took": 2.7, "mean": 3887.6, "shape": [1425, 2106], "time": "2026-11-30 11:11:21.901"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:11:21.905"}
+{"event": "poll", "temp": 11.4, "pwm": 100, "time": "2026-11-30 11:11:27.493"}
+{"event": "frame", "n": 6, "exp": 5.0, "bin": 1, "temp": 11.4, "pwm": 100, "ok": true, "took": 5.6, "mean": 973.0, "shape": [2850, 4212], "time": "2026-11-30 11:11:27.499"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:11:27.502"}
+{"event": "poll", "temp": 10.8, "pwm": 100, "time": "2026-11-30 11:11:30.220"}
+{"event": "frame", "n": 7, "exp": 2.0, "bin": 2, "temp": 10.8, "pwm": 100, "ok": true, "took": 2.7, "mean": 3886.1, "shape": [1425, 2106], "time": "2026-11-30 11:11:30.221"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:11:30.225"}
+{"event": "poll", "temp": 10.8, "pwm": 100, "time": "2026-11-30 11:11:31.001"}
+{"event": "frame", "n": 8, "exp": 0.0, "bin": 2, "temp": 10.8, "pwm": 100, "ok": true, "took": 0.8, "mean": 3885.0, "shape": [1425, 2106], "time": "2026-11-30 11:11:31.003"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:11:31.006"}
+{"event": "poll", "temp": 9.6, "pwm": 100, "time": "2026-11-30 11:11:33.739"}
+{"event": "frame", "n": 9, "exp": 2.0, "bin": 2, "temp": 9.6, "pwm": 100, "ok": true, "took": 2.7, "mean": 3885.4, "shape": [1425, 2106], "time": "2026-11-30 11:11:33.740"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:11:33.744"}
+{"event": "poll", "temp": 9.1, "pwm": 100, "time": "2026-11-30 11:11:36.405"}
+{"event": "frame", "n": 10, "exp": 2.0, "bin": 1, "temp": 9.1, "pwm": 100, "ok": true, "took": 2.7, "mean": 971.3, "shape": [2850, 4212], "time": "2026-11-30 11:11:36.411"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:11:36.414"}
+{"event": "poll", "temp": 7.5, "pwm": 100, "time": "2026-11-30 11:11:42.061"}
+{"event": "frame", "n": 11, "exp": 5.0, "bin": 2, "temp": 7.5, "pwm": 100, "ok": true, "took": 5.6, "mean": 3887.8, "shape": [1425, 2106], "time": "2026-11-30 11:11:42.063"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:11:42.066"}
+{"event": "poll", "temp": 7.0, "pwm": 100, "time": "2026-11-30 11:11:44.768"}
+{"event": "frame", "n": 12, "exp": 2.0, "bin": 1, "temp": 7.0, "pwm": 100, "ok": true, "took": 2.7, "mean": 971.1, "shape": [2850, 4212], "time": "2026-11-30 11:11:44.773"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:11:44.777"}
+{"event": "poll", "temp": 6.1, "pwm": 100, "time": "2026-11-30 11:11:47.525"}
+{"event": "frame", "n": 13, "exp": 2.0, "bin": 2, "temp": 6.1, "pwm": 100, "ok": true, "took": 2.7, "mean": 3883.9, "shape": [1425, 2106], "time": "2026-11-30 11:11:47.526"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:11:47.529"}
+{"event": "poll", "temp": 5.7, "pwm": 100, "time": "2026-11-30 11:11:50.185"}
+{"event": "frame", "n": 14, "exp": 2.0, "bin": 1, "temp": 5.7, "pwm": 100, "ok": true, "took": 2.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:11:50.191"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:11:50.195"}
+{"event": "poll", "temp": 4.3, "pwm": 100, "time": "2026-11-30 11:11:55.779"}
+{"event": "frame", "n": 15, "exp": 5.0, "bin": 1, "temp": 4.3, "pwm": 100, "ok": true, "took": 5.6, "mean": 971.4, "shape": [2850, 4212], "time": "2026-11-30 11:11:55.785"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:11:55.788"}
+{"event": "poll", "temp": 3.9, "pwm": 99, "time": "2026-11-30 11:11:58.494"}
+{"event": "frame", "n": 16, "exp": 2.0, "bin": 1, "temp": 3.9, "pwm": 99, "ok": true, "took": 2.7, "mean": 970.8, "shape": [2850, 4212], "time": "2026-11-30 11:11:58.500"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:11:58.503"}
+{"event": "poll", "temp": 2.8, "pwm": 91, "time": "2026-11-30 11:12:04.091"}
+{"event": "frame", "n": 17, "exp": 5.0, "bin": 1, "temp": 2.8, "pwm": 91, "ok": true, "took": 5.6, "mean": 971.1, "shape": [2850, 4212], "time": "2026-11-30 11:12:04.097"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:12:04.101"}
+{"event": "poll", "temp": 1.9, "pwm": 100, "time": "2026-11-30 11:12:09.843"}
+{"event": "frame", "n": 18, "exp": 5.0, "bin": 2, "temp": 1.9, "pwm": 100, "ok": true, "took": 5.7, "mean": 3884.3, "shape": [1425, 2106], "time": "2026-11-30 11:12:09.845"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:12:09.848"}
+{"event": "poll", "temp": 1.2, "pwm": 100, "time": "2026-11-30 11:12:12.499"}
+{"event": "frame", "n": 19, "exp": 2.0, "bin": 1, "temp": 1.2, "pwm": 100, "ok": true, "took": 2.7, "mean": 970.7, "shape": [2850, 4212], "time": "2026-11-30 11:12:12.505"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:12:12.509"}
+{"event": "poll", "temp": 0.8, "pwm": 100, "time": "2026-11-30 11:12:15.204"}
+{"event": "frame", "n": 20, "exp": 2.0, "bin": 1, "temp": 0.8, "pwm": 100, "ok": true, "took": 2.7, "mean": 970.7, "shape": [2850, 4212], "time": "2026-11-30 11:12:15.210"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:12:15.213"}
+{"event": "poll", "temp": 0.4, "pwm": 100, "time": "2026-11-30 11:12:17.991"}
+{"event": "frame", "n": 21, "exp": 2.0, "bin": 2, "temp": 0.4, "pwm": 100, "ok": true, "took": 2.8, "mean": 3882.5, "shape": [1425, 2106], "time": "2026-11-30 11:12:17.992"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:12:17.996"}
+{"event": "poll", "temp": -0.4, "pwm": 100, "time": "2026-11-30 11:12:23.597"}
+{"event": "frame", "n": 22, "exp": 5.0, "bin": 2, "temp": -0.4, "pwm": 100, "ok": true, "took": 5.6, "mean": 3883.5, "shape": [1425, 2106], "time": "2026-11-30 11:12:23.599"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:12:23.602"}
+{"event": "poll", "temp": -0.8, "pwm": 100, "time": "2026-11-30 11:12:24.336"}
+{"event": "frame", "n": 23, "exp": 0.0, "bin": 1, "temp": -0.8, "pwm": 100, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:12:24.342"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:12:24.345"}
+{"event": "poll", "temp": -1.1, "pwm": 100, "time": "2026-11-30 11:12:26.994"}
+{"event": "frame", "n": 24, "exp": 2.0, "bin": 1, "temp": -1.1, "pwm": 100, "ok": true, "took": 2.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:12:26.999"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:12:27.003"}
+{"event": "poll", "temp": -1.4, "pwm": 100, "time": "2026-11-30 11:12:29.653"}
+{"event": "frame", "n": 25, "exp": 2.0, "bin": 1, "temp": -1.4, "pwm": 100, "ok": true, "took": 2.7, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:12:29.659"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:12:29.663"}
+{"event": "poll", "temp": -2.0, "pwm": 100, "time": "2026-11-30 11:12:32.352"}
+{"event": "frame", "n": 26, "exp": 2.0, "bin": 2, "temp": -2.0, "pwm": 100, "ok": true, "took": 2.7, "mean": 3882.1, "shape": [1425, 2106], "time": "2026-11-30 11:12:32.353"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:12:32.356"}
+{"event": "poll", "temp": -2.0, "pwm": 100, "time": "2026-11-30 11:12:33.132"}
+{"event": "frame", "n": 27, "exp": 0.0, "bin": 2, "temp": -2.0, "pwm": 100, "ok": true, "took": 0.8, "mean": 3884.0, "shape": [1425, 2106], "time": "2026-11-30 11:12:33.134"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:12:33.137"}
+{"event": "poll", "temp": -2.7, "pwm": 100, "time": "2026-11-30 11:12:38.737"}
+{"event": "frame", "n": 28, "exp": 5.0, "bin": 1, "temp": -2.7, "pwm": 100, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:12:38.742"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:12:38.746"}
+{"event": "poll", "temp": -3.0, "pwm": 100, "time": "2026-11-30 11:12:41.429"}
+{"event": "frame", "n": 29, "exp": 2.0, "bin": 2, "temp": -3.0, "pwm": 100, "ok": true, "took": 2.7, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:12:41.431"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:12:41.434"}
+{"event": "poll", "temp": -3.5, "pwm": 100, "time": "2026-11-30 11:12:44.084"}
+{"event": "frame", "n": 30, "exp": 2.0, "bin": 1, "temp": -3.5, "pwm": 100, "ok": true, "took": 2.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:12:44.089"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:12:44.093"}
+{"event": "poll", "temp": -3.5, "pwm": 100, "time": "2026-11-30 11:12:44.862"}
+{"event": "frame", "n": 31, "exp": 0.0, "bin": 2, "temp": -3.5, "pwm": 100, "ok": true, "took": 0.8, "mean": 3884.0, "shape": [1425, 2106], "time": "2026-11-30 11:12:44.864"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:12:44.867"}
+{"event": "poll", "temp": -3.8, "pwm": 100, "time": "2026-11-30 11:12:47.547"}
+{"event": "frame", "n": 32, "exp": 2.0, "bin": 2, "temp": -3.8, "pwm": 100, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:12:47.549"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:12:47.552"}
+{"event": "poll", "temp": -4.5, "pwm": 100, "time": "2026-11-30 11:12:53.118"}
+{"event": "frame", "n": 33, "exp": 5.0, "bin": 1, "temp": -4.5, "pwm": 100, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:12:53.124"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:12:53.128"}
+{"event": "poll", "temp": -5.1, "pwm": 100, "time": "2026-11-30 11:12:58.722"}
+{"event": "frame", "n": 34, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 100, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:12:58.728"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:12:58.732"}
+{"event": "poll", "temp": -5.6, "pwm": 100, "time": "2026-11-30 11:13:01.392"}
+{"event": "frame", "n": 35, "exp": 2.0, "bin": 1, "temp": -5.6, "pwm": 100, "ok": true, "took": 2.7, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:13:01.398"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:13:01.401"}
+{"event": "poll", "temp": -5.8, "pwm": 100, "time": "2026-11-30 11:13:04.091"}
+{"event": "frame", "n": 36, "exp": 2.0, "bin": 2, "temp": -5.8, "pwm": 100, "ok": true, "took": 2.7, "mean": 3881.8, "shape": [1425, 2106], "time": "2026-11-30 11:13:04.093"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:13:04.096"}
+{"event": "poll", "temp": -5.8, "pwm": 100, "time": "2026-11-30 11:13:04.836"}
+{"event": "frame", "n": 37, "exp": 0.0, "bin": 1, "temp": -5.8, "pwm": 100, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:13:04.842"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:13:04.846"}
+{"event": "poll", "temp": -6.2, "pwm": 100, "time": "2026-11-30 11:13:07.501"}
+{"event": "frame", "n": 38, "exp": 2.0, "bin": 1, "temp": -6.2, "pwm": 100, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:13:07.506"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:13:07.510"}
+{"event": "poll", "temp": -6.3, "pwm": 100, "time": "2026-11-30 11:13:10.160"}
+{"event": "frame", "n": 39, "exp": 2.0, "bin": 1, "temp": -6.3, "pwm": 100, "ok": true, "took": 2.6, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:13:10.165"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:13:10.169"}
+{"event": "poll", "temp": -6.9, "pwm": 100, "time": "2026-11-30 11:13:15.778"}
+{"event": "frame", "n": 40, "exp": 5.0, "bin": 2, "temp": -6.9, "pwm": 100, "ok": true, "took": 5.6, "mean": 3882.1, "shape": [1425, 2106], "time": "2026-11-30 11:13:15.779"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:13:15.782"}
+{"event": "poll", "temp": -6.9, "pwm": 100, "time": "2026-11-30 11:13:16.524"}
+{"event": "frame", "n": 41, "exp": 0.0, "bin": 1, "temp": -6.9, "pwm": 100, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:13:16.530"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:13:16.533"}
+{"event": "poll", "temp": -7.1, "pwm": 100, "time": "2026-11-30 11:13:17.301"}
+{"event": "frame", "n": 42, "exp": 0.0, "bin": 2, "temp": -7.1, "pwm": 100, "ok": true, "took": 0.8, "mean": 3883.7, "shape": [1425, 2106], "time": "2026-11-30 11:13:17.302"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:13:17.306"}
+{"event": "poll", "temp": -7.4, "pwm": 100, "time": "2026-11-30 11:13:22.907"}
+{"event": "frame", "n": 43, "exp": 5.0, "bin": 2, "temp": -7.4, "pwm": 100, "ok": true, "took": 5.6, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:13:22.908"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:13:22.912"}
+{"event": "poll", "temp": -7.6, "pwm": 100, "time": "2026-11-30 11:13:23.648"}
+{"event": "frame", "n": 44, "exp": 0.0, "bin": 1, "temp": -7.6, "pwm": 100, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:13:23.654"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:13:23.658"}
+{"event": "poll", "temp": -7.7, "pwm": 91, "time": "2026-11-30 11:13:26.346"}
+{"event": "frame", "n": 45, "exp": 2.0, "bin": 2, "temp": -7.7, "pwm": 91, "ok": true, "took": 2.7, "mean": 3881.4, "shape": [1425, 2106], "time": "2026-11-30 11:13:26.348"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:13:26.351"}
+{"event": "poll", "temp": -7.8, "pwm": 91, "time": "2026-11-30 11:13:27.121"}
+{"event": "frame", "n": 46, "exp": 0.0, "bin": 2, "temp": -7.8, "pwm": 91, "ok": true, "took": 0.8, "mean": 3883.7, "shape": [1425, 2106], "time": "2026-11-30 11:13:27.122"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:13:27.126"}
+{"event": "poll", "temp": -7.9, "pwm": 77, "time": "2026-11-30 11:13:29.798"}
+{"event": "frame", "n": 47, "exp": 2.0, "bin": 1, "temp": -7.9, "pwm": 77, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:13:29.804"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:13:29.807"}
+{"event": "poll", "temp": -7.9, "pwm": 65, "time": "2026-11-30 11:13:32.457"}
+{"event": "frame", "n": 48, "exp": 2.0, "bin": 1, "temp": -7.9, "pwm": 65, "ok": true, "took": 2.6, "mean": 970.3, "shape": [2850, 4212], "time": "2026-11-30 11:13:32.463"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:13:32.466"}
+{"event": "poll", "temp": -7.9, "pwm": 65, "time": "2026-11-30 11:13:35.166"}
+{"event": "frame", "n": 49, "exp": 2.0, "bin": 2, "temp": -7.9, "pwm": 65, "ok": true, "took": 2.7, "mean": 3881.8, "shape": [1425, 2106], "time": "2026-11-30 11:13:35.167"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:13:35.171"}
+{"event": "poll", "temp": -7.8, "pwm": 55, "time": "2026-11-30 11:13:37.856"}
+{"event": "frame", "n": 50, "exp": 2.0, "bin": 2, "temp": -7.8, "pwm": 55, "ok": true, "took": 2.7, "mean": 3881.8, "shape": [1425, 2106], "time": "2026-11-30 11:13:37.858"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:13:37.861"}
+{"event": "poll", "temp": -7.7, "pwm": 46, "time": "2026-11-30 11:13:40.512"}
+{"event": "frame", "n": 51, "exp": 2.0, "bin": 1, "temp": -7.7, "pwm": 46, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:13:40.518"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:13:40.522"}
+{"event": "poll", "temp": -7.2, "pwm": 40, "time": "2026-11-30 11:13:46.138"}
+{"event": "frame", "n": 52, "exp": 5.0, "bin": 2, "temp": -7.2, "pwm": 40, "ok": true, "took": 5.6, "mean": 3882.1, "shape": [1425, 2106], "time": "2026-11-30 11:13:46.140"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:13:46.143"}
+{"event": "poll", "temp": -6.8, "pwm": 35, "time": "2026-11-30 11:13:48.854"}
+{"event": "frame", "n": 53, "exp": 2.0, "bin": 1, "temp": -6.8, "pwm": 35, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:13:48.860"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:13:48.864"}
+{"event": "poll", "temp": -6.2, "pwm": 33, "time": "2026-11-30 11:13:54.474"}
+{"event": "frame", "n": 54, "exp": 5.0, "bin": 2, "temp": -6.2, "pwm": 33, "ok": true, "took": 5.6, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:13:54.475"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:13:54.479"}
+{"event": "poll", "temp": -6.0, "pwm": 33, "time": "2026-11-30 11:13:57.211"}
+{"event": "frame", "n": 55, "exp": 2.0, "bin": 2, "temp": -6.0, "pwm": 33, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:13:57.212"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:13:57.216"}
+{"event": "poll", "temp": -5.8, "pwm": 33, "time": "2026-11-30 11:13:59.905"}
+{"event": "frame", "n": 56, "exp": 2.0, "bin": 2, "temp": -5.8, "pwm": 33, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:13:59.907"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:13:59.910"}
+{"event": "poll", "temp": -5.4, "pwm": 34, "time": "2026-11-30 11:14:05.477"}
+{"event": "frame", "n": 57, "exp": 5.0, "bin": 1, "temp": -5.4, "pwm": 34, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:14:05.483"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:14:05.486"}
+{"event": "poll", "temp": -5.0, "pwm": 39, "time": "2026-11-30 11:14:11.085"}
+{"event": "frame", "n": 58, "exp": 5.0, "bin": 2, "temp": -5.0, "pwm": 39, "ok": true, "took": 5.6, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:14:11.087"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:14:11.090"}
+{"event": "poll", "temp": -4.9, "pwm": 39, "time": "2026-11-30 11:14:13.777"}
+{"event": "frame", "n": 59, "exp": 2.0, "bin": 2, "temp": -4.9, "pwm": 39, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:14:13.779"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:14:13.782"}
+{"event": "poll", "temp": -4.9, "pwm": 39, "time": "2026-11-30 11:14:14.563"}
+{"event": "frame", "n": 60, "exp": 0.0, "bin": 2, "temp": -4.9, "pwm": 39, "ok": true, "took": 0.8, "mean": 3884.1, "shape": [1425, 2106], "time": "2026-11-30 11:14:14.564"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:14:14.567"}
+{"event": "poll", "temp": -4.9, "pwm": 40, "time": "2026-11-30 11:14:17.283"}
+{"event": "frame", "n": 61, "exp": 2.0, "bin": 2, "temp": -4.9, "pwm": 40, "ok": true, "took": 2.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:14:17.285"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:14:17.288"}
+{"event": "poll", "temp": -4.7, "pwm": 44, "time": "2026-11-30 11:14:22.855"}
+{"event": "frame", "n": 62, "exp": 5.0, "bin": 1, "temp": -4.7, "pwm": 44, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:14:22.861"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:14:22.865"}
+{"event": "poll", "temp": -4.7, "pwm": 44, "time": "2026-11-30 11:14:25.515"}
+{"event": "frame", "n": 63, "exp": 2.0, "bin": 1, "temp": -4.7, "pwm": 44, "ok": true, "took": 2.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:14:25.521"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:14:25.524"}
+{"event": "poll", "temp": -4.7, "pwm": 45, "time": "2026-11-30 11:14:28.177"}
+{"event": "frame", "n": 64, "exp": 2.0, "bin": 1, "temp": -4.7, "pwm": 45, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:14:28.183"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:14:28.187"}
+{"event": "poll", "temp": -4.7, "pwm": 47, "time": "2026-11-30 11:14:33.820"}
+{"event": "frame", "n": 65, "exp": 5.0, "bin": 2, "temp": -4.7, "pwm": 47, "ok": true, "took": 5.6, "mean": 3882.3, "shape": [1425, 2106], "time": "2026-11-30 11:14:33.821"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:14:33.824"}
+{"event": "poll", "temp": -4.8, "pwm": 48, "time": "2026-11-30 11:14:36.473"}
+{"event": "frame", "n": 66, "exp": 2.0, "bin": 1, "temp": -4.8, "pwm": 48, "ok": true, "took": 2.6, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:14:36.479"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:14:36.482"}
+{"event": "poll", "temp": -4.8, "pwm": 48, "time": "2026-11-30 11:14:39.136"}
+{"event": "frame", "n": 67, "exp": 2.0, "bin": 1, "temp": -4.8, "pwm": 48, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:14:39.142"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:14:39.146"}
+{"event": "poll", "temp": -4.9, "pwm": 48, "time": "2026-11-30 11:14:44.760"}
+{"event": "frame", "n": 68, "exp": 5.0, "bin": 2, "temp": -4.9, "pwm": 48, "ok": true, "took": 5.6, "mean": 3882.3, "shape": [1425, 2106], "time": "2026-11-30 11:14:44.761"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:14:44.765"}
+{"event": "poll", "temp": -4.9, "pwm": 49, "time": "2026-11-30 11:14:47.456"}
+{"event": "frame", "n": 69, "exp": 2.0, "bin": 2, "temp": -4.9, "pwm": 49, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:14:47.458"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:14:47.462"}
+{"event": "poll", "temp": -4.9, "pwm": 49, "time": "2026-11-30 11:14:50.154"}
+{"event": "frame", "n": 70, "exp": 2.0, "bin": 2, "temp": -4.9, "pwm": 49, "ok": true, "took": 2.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:14:50.156"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:14:50.159"}
+{"event": "poll", "temp": -4.9, "pwm": 49, "time": "2026-11-30 11:14:52.813"}
+{"event": "frame", "n": 71, "exp": 2.0, "bin": 1, "temp": -4.9, "pwm": 49, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:14:52.819"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:14:52.823"}
+{"event": "poll", "temp": -5.0, "pwm": 48, "time": "2026-11-30 11:14:55.506"}
+{"event": "frame", "n": 72, "exp": 2.0, "bin": 2, "temp": -5.0, "pwm": 48, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:14:55.508"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:14:55.511"}
+{"event": "poll", "temp": -5.0, "pwm": 48, "time": "2026-11-30 11:15:01.087"}
+{"event": "frame", "n": 73, "exp": 5.0, "bin": 1, "temp": -5.0, "pwm": 48, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:15:01.092"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:15:01.096"}
+{"event": "poll", "temp": -5.1, "pwm": 48, "time": "2026-11-30 11:15:03.744"}
+{"event": "frame", "n": 74, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 48, "ok": true, "took": 2.6, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:15:03.750"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:15:03.754"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:06.433"}
+{"event": "frame", "n": 75, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 47, "ok": true, "took": 2.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:15:06.435"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:15:06.438"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:09.120"}
+{"event": "frame", "n": 76, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 47, "ok": true, "took": 2.7, "mean": 3881.6, "shape": [1425, 2106], "time": "2026-11-30 11:15:09.122"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:15:09.125"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:09.874"}
+{"event": "frame", "n": 77, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 47, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:15:09.881"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:15:09.884"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:15.545"}
+{"event": "frame", "n": 78, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 47, "ok": true, "took": 5.7, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:15:15.551"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:15:15.554"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:18.206"}
+{"event": "frame", "n": 79, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 47, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:15:18.212"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:15:18.216"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:18.949"}
+{"event": "frame", "n": 80, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 47, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:15:18.955"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:15:18.958"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:19.692"}
+{"event": "frame", "n": 81, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 47, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:15:19.697"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:15:19.701"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:22.347"}
+{"event": "frame", "n": 82, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 47, "ok": true, "took": 2.6, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:15:22.353"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:15:22.357"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:23.089"}
+{"event": "frame", "n": 83, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 47, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:15:23.095"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:15:23.098"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:25.747"}
+{"event": "frame", "n": 84, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 47, "ok": true, "took": 2.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:15:25.753"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:15:25.756"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:26.499"}
+{"event": "frame", "n": 85, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 47, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:15:26.505"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:15:26.509"}
+{"event": "poll", "temp": -5.1, "pwm": 47, "time": "2026-11-30 11:15:27.278"}
+{"event": "frame", "n": 86, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 47, "ok": true, "took": 0.8, "mean": 3883.7, "shape": [1425, 2106], "time": "2026-11-30 11:15:27.279"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:15:27.283"}
+{"event": "poll", "temp": -5.1, "pwm": 46, "time": "2026-11-30 11:15:32.894"}
+{"event": "frame", "n": 87, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 46, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:15:32.900"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:15:32.903"}
+{"event": "poll", "temp": -5.1, "pwm": 46, "time": "2026-11-30 11:15:33.655"}
+{"event": "frame", "n": 88, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 46, "ok": true, "took": 0.8, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:15:33.661"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:15:33.665"}
+{"event": "poll", "temp": -5.1, "pwm": 46, "time": "2026-11-30 11:15:39.276"}
+{"event": "frame", "n": 89, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 46, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:15:39.282"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:15:39.285"}
+{"event": "poll", "temp": -5.1, "pwm": 46, "time": "2026-11-30 11:15:41.939"}
+{"event": "frame", "n": 90, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 46, "ok": true, "took": 2.7, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:15:41.945"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:15:41.949"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:15:47.549"}
+{"event": "frame", "n": 91, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 45, "ok": true, "took": 5.6, "mean": 3882.3, "shape": [1425, 2106], "time": "2026-11-30 11:15:47.550"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:15:47.554"}
+{"event": "poll", "temp": -5.1, "pwm": 46, "time": "2026-11-30 11:15:50.241"}
+{"event": "frame", "n": 92, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 46, "ok": true, "took": 2.7, "mean": 3881.4, "shape": [1425, 2106], "time": "2026-11-30 11:15:50.243"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:15:50.246"}
+{"event": "poll", "temp": -5.1, "pwm": 46, "time": "2026-11-30 11:15:50.989"}
+{"event": "frame", "n": 93, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 46, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:15:50.995"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:15:50.998"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:15:53.704"}
+{"event": "frame", "n": 94, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 45, "ok": true, "took": 2.7, "mean": 3881.6, "shape": [1425, 2106], "time": "2026-11-30 11:15:53.706"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:15:53.709"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:15:56.396"}
+{"event": "frame", "n": 95, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 45, "ok": true, "took": 2.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:15:56.397"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:15:56.401"}
+{"event": "poll", "temp": -5.1, "pwm": 46, "time": "2026-11-30 11:15:59.089"}
+{"event": "frame", "n": 96, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 46, "ok": true, "took": 2.7, "mean": 3881.6, "shape": [1425, 2106], "time": "2026-11-30 11:15:59.090"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:15:59.093"}
+{"event": "poll", "temp": -5.1, "pwm": 46, "time": "2026-11-30 11:15:59.864"}
+{"event": "frame", "n": 97, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 46, "ok": true, "took": 0.8, "mean": 3883.7, "shape": [1425, 2106], "time": "2026-11-30 11:15:59.865"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:15:59.868"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:05.566"}
+{"event": "frame", "n": 98, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 45, "ok": true, "took": 5.7, "mean": 3881.8, "shape": [1425, 2106], "time": "2026-11-30 11:16:05.567"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:16:05.571"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:11.164"}
+{"event": "frame", "n": 99, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 45, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:16:11.170"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:16:11.173"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:11.954"}
+{"event": "frame", "n": 100, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 45, "ok": true, "took": 0.8, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:16:11.960"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:16:11.963"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:14.645"}
+{"event": "frame", "n": 101, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 45, "ok": true, "took": 2.7, "mean": 970.3, "shape": [2850, 4212], "time": "2026-11-30 11:16:14.650"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:16:14.654"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:17.317"}
+{"event": "frame", "n": 102, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 45, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:16:17.323"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:16:17.326"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:19.983"}
+{"event": "frame", "n": 103, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 45, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:16:19.989"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:16:19.992"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:25.632"}
+{"event": "frame", "n": 104, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 45, "ok": true, "took": 5.6, "mean": 3882.3, "shape": [1425, 2106], "time": "2026-11-30 11:16:25.633"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:16:25.636"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:26.465"}
+{"event": "frame", "n": 105, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 45, "ok": true, "took": 0.8, "mean": 3883.9, "shape": [1425, 2106], "time": "2026-11-30 11:16:26.467"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:16:26.470"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:27.326"}
+{"event": "frame", "n": 106, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 45, "ok": true, "took": 0.9, "mean": 3884.0, "shape": [1425, 2106], "time": "2026-11-30 11:16:27.328"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:16:27.331"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:28.136"}
+{"event": "frame", "n": 107, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 45, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:16:28.142"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:16:28.146"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:33.770"}
+{"event": "frame", "n": 108, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 45, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:16:33.776"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:16:33.780"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:34.554"}
+{"event": "frame", "n": 109, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 45, "ok": true, "took": 0.8, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:16:34.559"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:16:34.563"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:40.177"}
+{"event": "frame", "n": 110, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 45, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:16:40.183"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:16:40.187"}
+{"event": "poll", "temp": -5.1, "pwm": 45, "time": "2026-11-30 11:16:42.881"}
+{"event": "frame", "n": 111, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 45, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:16:42.882"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:16:42.886"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:16:48.470"}
+{"event": "frame", "n": 112, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:16:48.477"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:16:48.480"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:16:49.335"}
+{"event": "frame", "n": 113, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.9, "mean": 3883.8, "shape": [1425, 2106], "time": "2026-11-30 11:16:49.336"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:16:49.339"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:16:52.013"}
+{"event": "frame", "n": 114, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:16:52.019"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:16:52.022"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:16:52.824"}
+{"event": "frame", "n": 115, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.8, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:16:52.831"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:16:52.834"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:16:58.431"}
+{"event": "frame", "n": 116, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:16:58.438"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:16:58.441"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:01.114"}
+{"event": "frame", "n": 117, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.3, "shape": [2850, 4212], "time": "2026-11-30 11:17:01.121"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:17:01.124"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:06.711"}
+{"event": "frame", "n": 118, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:17:06.717"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:17:06.721"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:09.473"}
+{"event": "frame", "n": 119, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.8, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:17:09.474"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:17:09.478"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:10.244"}
+{"event": "frame", "n": 120, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:17:10.250"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:17:10.253"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:15.890"}
+{"event": "frame", "n": 121, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.6, "mean": 3882.1, "shape": [1425, 2106], "time": "2026-11-30 11:17:15.891"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:17:15.894"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:18.593"}
+{"event": "frame", "n": 122, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:17:18.599"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:17:18.602"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:21.279"}
+{"event": "frame", "n": 123, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:17:21.285"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:17:21.288"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:23.945"}
+{"event": "frame", "n": 124, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:17:23.951"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:17:23.954"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:26.647"}
+{"event": "frame", "n": 125, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.3, "shape": [2850, 4212], "time": "2026-11-30 11:17:26.653"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:17:26.657"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:27.393"}
+{"event": "frame", "n": 126, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:17:27.399"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:17:27.403"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:28.139"}
+{"event": "frame", "n": 127, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:17:28.145"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:17:28.148"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:30.855"}
+{"event": "frame", "n": 128, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:17:30.856"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:17:30.860"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:31.652"}
+{"event": "frame", "n": 129, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.8, "mean": 3884.1, "shape": [1425, 2106], "time": "2026-11-30 11:17:31.653"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:17:31.656"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:37.277"}
+{"event": "frame", "n": 130, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.6, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:17:37.278"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:17:37.282"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:38.049"}
+{"event": "frame", "n": 131, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.8, "mean": 3883.7, "shape": [1425, 2106], "time": "2026-11-30 11:17:38.050"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:17:38.054"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:40.739"}
+{"event": "frame", "n": 132, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:17:40.740"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:17:40.743"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:43.415"}
+{"event": "frame", "n": 133, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:17:43.421"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:17:43.424"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:44.245"}
+{"event": "frame", "n": 134, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.8, "mean": 3883.9, "shape": [1425, 2106], "time": "2026-11-30 11:17:44.246"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:17:44.250"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:49.890"}
+{"event": "frame", "n": 135, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.6, "mean": 3882.3, "shape": [1425, 2106], "time": "2026-11-30 11:17:49.891"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:17:49.895"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:52.592"}
+{"event": "frame", "n": 136, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:17:52.593"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:17:52.597"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:53.344"}
+{"event": "frame", "n": 137, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:17:53.350"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:17:53.353"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:56.047"}
+{"event": "frame", "n": 138, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:17:56.052"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:17:56.056"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:56.798"}
+{"event": "frame", "n": 139, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:17:56.803"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:17:56.807"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:17:59.457"}
+{"event": "frame", "n": 140, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:17:59.463"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:17:59.467"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:18:05.033"}
+{"event": "frame", "n": 141, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:18:05.039"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:18:05.043"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:18:10.610"}
+{"event": "frame", "n": 142, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:18:10.616"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:18:10.620"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:18:13.306"}
+{"event": "frame", "n": 143, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:18:13.308"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:18:13.311"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:18:16.002"}
+{"event": "frame", "n": 144, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:18:16.004"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:18:16.007"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:18:16.747"}
+{"event": "frame", "n": 145, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:18:16.752"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:18:16.756"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:18:19.446"}
+{"event": "frame", "n": 146, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:18:19.452"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:18:19.456"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:18:25.109"}
+{"event": "frame", "n": 147, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.7, "mean": 3882.4, "shape": [1425, 2106], "time": "2026-11-30 11:18:25.110"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:18:25.114"}
+{"event": "poll", "temp": -5.1, "pwm": 44, "time": "2026-11-30 11:18:30.685"}
+{"event": "frame", "n": 148, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 44, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:18:30.691"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:18:30.695"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:18:36.275"}
+{"event": "frame", "n": 149, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:18:36.280"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:18:36.284"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:18:37.061"}
+{"event": "frame", "n": 150, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 0.8, "mean": 3884.1, "shape": [1425, 2106], "time": "2026-11-30 11:18:37.063"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:18:37.066"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:18:37.810"}
+{"event": "frame", "n": 151, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:18:37.816"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:18:37.819"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:18:43.491"}
+{"event": "frame", "n": 152, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 5.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:18:43.493"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:18:43.496"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:18:46.187"}
+{"event": "frame", "n": 153, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 3881.8, "shape": [1425, 2106], "time": "2026-11-30 11:18:46.188"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:18:46.192"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:18:48.861"}
+{"event": "frame", "n": 154, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:18:48.867"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:18:48.870"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:18:54.486"}
+{"event": "frame", "n": 155, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 5.6, "mean": 3882.2, "shape": [1425, 2106], "time": "2026-11-30 11:18:54.487"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:18:54.491"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:18:55.292"}
+{"event": "frame", "n": 156, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 0.8, "mean": 3884.1, "shape": [1425, 2106], "time": "2026-11-30 11:18:55.294"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:18:55.297"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:18:57.957"}
+{"event": "frame", "n": 157, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:18:57.964"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:18:57.968"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:00.683"}
+{"event": "frame", "n": 158, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:19:00.689"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:19:00.692"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:03.430"}
+{"event": "frame", "n": 159, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:19:03.431"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:19:03.435"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:04.178"}
+{"event": "frame", "n": 160, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:19:04.184"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:19:04.187"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:06.865"}
+{"event": "frame", "n": 161, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:19:06.871"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:19:06.875"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:09.536"}
+{"event": "frame", "n": 162, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 970.3, "shape": [2850, 4212], "time": "2026-11-30 11:19:09.541"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:19:09.545"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:12.216"}
+{"event": "frame", "n": 163, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:19:12.223"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:19:12.226"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:14.954"}
+{"event": "frame", "n": 164, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:19:14.955"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:19:14.958"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:20.579"}
+{"event": "frame", "n": 165, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 5.6, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:19:20.584"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:19:20.588"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:26.209"}
+{"event": "frame", "n": 166, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 5.6, "mean": 3882.1, "shape": [1425, 2106], "time": "2026-11-30 11:19:26.210"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:19:26.213"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:28.912"}
+{"event": "frame", "n": 167, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 3881.6, "shape": [1425, 2106], "time": "2026-11-30 11:19:28.914"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:19:28.917"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:31.656"}
+{"event": "frame", "n": 168, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:19:31.658"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:19:31.661"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:37.260"}
+{"event": "frame", "n": 169, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:19:37.266"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:19:37.270"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:39.960"}
+{"event": "frame", "n": 170, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 3881.6, "shape": [1425, 2106], "time": "2026-11-30 11:19:39.961"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:19:39.965"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:19:42.678"}
+{"event": "frame", "n": 171, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:19:42.684"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:19:42.688"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:19:45.381"}
+{"event": "frame", "n": 172, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:19:45.387"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:19:45.390"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:19:50.960"}
+{"event": "frame", "n": 173, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:19:50.965"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:19:50.969"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:19:51.744"}
+{"event": "frame", "n": 174, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 3883.9, "shape": [1425, 2106], "time": "2026-11-30 11:19:51.745"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:19:51.748"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:19:57.462"}
+{"event": "frame", "n": 175, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.7, "mean": 3882.1, "shape": [1425, 2106], "time": "2026-11-30 11:19:57.463"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:19:57.466"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:19:58.270"}
+{"event": "frame", "n": 176, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 3883.6, "shape": [1425, 2106], "time": "2026-11-30 11:19:58.271"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:19:58.274"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:00.936"}
+{"event": "frame", "n": 177, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:20:00.942"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:20:00.946"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:06.664"}
+{"event": "frame", "n": 178, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.7, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:20:06.665"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:20:06.669"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:20:09.421"}
+{"event": "frame", "n": 179, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.8, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:20:09.422"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:20:09.425"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:20:12.148"}
+{"event": "frame", "n": 180, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:20:12.149"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:20:12.153"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:12.923"}
+{"event": "frame", "n": 181, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 3883.6, "shape": [1425, 2106], "time": "2026-11-30 11:20:12.924"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:20:12.928"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:18.539"}
+{"event": "frame", "n": 182, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.6, "mean": 3882.3, "shape": [1425, 2106], "time": "2026-11-30 11:20:18.541"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:20:18.544"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:20:21.263"}
+{"event": "frame", "n": 183, "exp": 2.0, "bin": 2, "temp": -5.0, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:20:21.264"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:20:21.268"}
+{"event": "poll", "temp": -5.0, "pwm": 43, "time": "2026-11-30 11:20:26.885"}
+{"event": "frame", "n": 184, "exp": 5.0, "bin": 2, "temp": -5.0, "pwm": 43, "ok": true, "took": 5.6, "mean": 3882.1, "shape": [1425, 2106], "time": "2026-11-30 11:20:26.886"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:20:26.890"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:29.545"}
+{"event": "frame", "n": 185, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:20:29.550"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:20:29.554"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:30.330"}
+{"event": "frame", "n": 186, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:20:30.336"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:20:30.339"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:33.085"}
+{"event": "frame", "n": 187, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:20:33.086"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:20:33.090"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:35.753"}
+{"event": "frame", "n": 188, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:20:35.759"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:20:35.762"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:36.595"}
+{"event": "frame", "n": 189, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 3883.9, "shape": [1425, 2106], "time": "2026-11-30 11:20:36.596"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:20:36.600"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:37.379"}
+{"event": "frame", "n": 190, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:20:37.384"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:20:37.388"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:40.083"}
+{"event": "frame", "n": 191, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:20:40.084"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:20:40.087"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:40.859"}
+{"event": "frame", "n": 192, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:20:40.865"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:20:40.868"}
+{"event": "poll", "temp": -5.0, "pwm": 43, "time": "2026-11-30 11:20:43.661"}
+{"event": "frame", "n": 193, "exp": 2.0, "bin": 2, "temp": -5.0, "pwm": 43, "ok": true, "took": 2.8, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:20:43.663"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:20:43.666"}
+{"event": "poll", "temp": -5.0, "pwm": 43, "time": "2026-11-30 11:20:46.325"}
+{"event": "frame", "n": 194, "exp": 2.0, "bin": 1, "temp": -5.0, "pwm": 43, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:20:46.331"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:20:46.334"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:20:51.956"}
+{"event": "frame", "n": 195, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:20:51.962"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:20:51.965"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:20:54.658"}
+{"event": "frame", "n": 196, "exp": 2.0, "bin": 2, "temp": -5.0, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:20:54.659"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:20:54.663"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:20:57.397"}
+{"event": "frame", "n": 197, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:20:57.398"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:20:57.402"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:20:58.218"}
+{"event": "frame", "n": 198, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 0.8, "mean": 3883.7, "shape": [1425, 2106], "time": "2026-11-30 11:20:58.219"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:20:58.223"}
+{"event": "poll", "temp": -5.1, "pwm": 43, "time": "2026-11-30 11:20:59.083"}
+{"event": "frame", "n": 199, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 43, "ok": true, "took": 0.9, "mean": 3883.7, "shape": [1425, 2106], "time": "2026-11-30 11:20:59.084"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:20:59.087"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:01.867"}
+{"event": "frame", "n": 200, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.8, "mean": 3881.4, "shape": [1425, 2106], "time": "2026-11-30 11:21:01.868"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:21:01.872"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:04.594"}
+{"event": "frame", "n": 201, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:21:04.601"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:21:04.604"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:07.289"}
+{"event": "frame", "n": 202, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:21:07.297"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:21:07.300"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:10.037"}
+{"event": "frame", "n": 203, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:21:10.038"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:21:10.042"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:12.738"}
+{"event": "frame", "n": 204, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:21:12.739"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:21:12.742"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:18.423"}
+{"event": "frame", "n": 205, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.7, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:21:18.425"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:21:18.428"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:24.017"}
+{"event": "frame", "n": 206, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:21:24.023"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:21:24.026"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:26.702"}
+{"event": "frame", "n": 207, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:21:26.708"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:21:26.712"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:27.454"}
+{"event": "frame", "n": 208, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:21:27.460"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:21:27.464"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:28.227"}
+{"event": "frame", "n": 209, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:21:28.233"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:21:28.237"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:33.915"}
+{"event": "frame", "n": 210, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.7, "mean": 3882.4, "shape": [1425, 2106], "time": "2026-11-30 11:21:33.916"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:21:33.920"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:36.607"}
+{"event": "frame", "n": 211, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:21:36.613"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:21:36.616"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:39.310"}
+{"event": "frame", "n": 212, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:21:39.311"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:21:39.315"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:44.900"}
+{"event": "frame", "n": 213, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:21:44.905"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:21:44.909"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:47.633"}
+{"event": "frame", "n": 214, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:21:47.634"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:21:47.638"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:50.316"}
+{"event": "frame", "n": 215, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:21:50.322"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:21:50.325"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:53.005"}
+{"event": "frame", "n": 216, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:21:53.011"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:21:53.014"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:58.650"}
+{"event": "frame", "n": 217, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.6, "mean": 3882.3, "shape": [1425, 2106], "time": "2026-11-30 11:21:58.651"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:21:58.655"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:21:59.404"}
+{"event": "frame", "n": 218, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:21:59.410"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:21:59.413"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:22:05.036"}
+{"event": "frame", "n": 219, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:22:05.042"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:22:05.045"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:22:10.656"}
+{"event": "frame", "n": 220, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:22:10.657"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:22:10.661"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:22:16.286"}
+{"event": "frame", "n": 221, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:22:16.288"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:22:16.291"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:22:17.031"}
+{"event": "frame", "n": 222, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:22:17.037"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:22:17.040"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:22:17.780"}
+{"event": "frame", "n": 223, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:22:17.786"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:22:17.790"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:22:18.525"}
+{"event": "frame", "n": 224, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:22:18.531"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:22:18.535"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:22:21.224"}
+{"event": "frame", "n": 225, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:22:21.225"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:22:21.228"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:22:22.019"}
+{"event": "frame", "n": 226, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.5, "shape": [1425, 2106], "time": "2026-11-30 11:22:22.021"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:22:22.024"}
+{"event": "poll", "temp": -5.0, "pwm": 41, "time": "2026-11-30 11:22:22.782"}
+{"event": "frame", "n": 227, "exp": 0.0, "bin": 1, "temp": -5.0, "pwm": 41, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:22:22.788"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:22:22.792"}
+{"event": "poll", "temp": -5.0, "pwm": 41, "time": "2026-11-30 11:22:25.477"}
+{"event": "frame", "n": 228, "exp": 2.0, "bin": 2, "temp": -5.0, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:22:25.478"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:22:25.481"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:22:26.217"}
+{"event": "frame", "n": 229, "exp": 0.0, "bin": 1, "temp": -5.0, "pwm": 42, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:22:26.222"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:22:26.226"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:22:28.874"}
+{"event": "frame", "n": 230, "exp": 2.0, "bin": 1, "temp": -5.0, "pwm": 42, "ok": true, "took": 2.6, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:22:28.880"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:22:28.883"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:22:34.453"}
+{"event": "frame", "n": 231, "exp": 5.0, "bin": 1, "temp": -5.0, "pwm": 42, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:22:34.459"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:22:34.463"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:22:35.231"}
+{"event": "frame", "n": 232, "exp": 0.0, "bin": 2, "temp": -5.0, "pwm": 42, "ok": true, "took": 0.8, "mean": 3883.8, "shape": [1425, 2106], "time": "2026-11-30 11:22:35.232"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:22:35.236"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:22:40.864"}
+{"event": "frame", "n": 233, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.6, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:22:40.865"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:22:40.869"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:22:43.529"}
+{"event": "frame", "n": 234, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:22:43.535"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:22:43.538"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:22:46.190"}
+{"event": "frame", "n": 235, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:22:46.197"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:22:46.200"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:22:48.942"}
+{"event": "frame", "n": 236, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:22:48.943"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:22:48.947"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:22:54.552"}
+{"event": "frame", "n": 237, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 42, "ok": true, "took": 5.6, "mean": 3882.3, "shape": [1425, 2106], "time": "2026-11-30 11:22:54.553"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:22:54.557"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:22:57.215"}
+{"event": "frame", "n": 238, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:22:57.221"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:22:57.225"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:22:57.987"}
+{"event": "frame", "n": 239, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:22:57.993"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:22:57.997"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:03.603"}
+{"event": "frame", "n": 240, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:23:03.604"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:23:03.608"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:04.347"}
+{"event": "frame", "n": 241, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:23:04.353"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:23:04.356"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:07.012"}
+{"event": "frame", "n": 242, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:23:07.018"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:23:07.022"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:12.593"}
+{"event": "frame", "n": 243, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:23:12.599"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:23:12.603"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:15.288"}
+{"event": "frame", "n": 244, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.6, "shape": [1425, 2106], "time": "2026-11-30 11:23:15.289"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:23:15.293"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:17.944"}
+{"event": "frame", "n": 245, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:23:17.950"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:23:17.954"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:18.690"}
+{"event": "frame", "n": 246, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:23:18.696"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:23:18.700"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:24.314"}
+{"event": "frame", "n": 247, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 3882.1, "shape": [1425, 2106], "time": "2026-11-30 11:23:24.315"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:23:24.319"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:29.926"}
+{"event": "frame", "n": 248, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 3882.4, "shape": [1425, 2106], "time": "2026-11-30 11:23:29.927"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:23:29.931"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:35.517"}
+{"event": "frame", "n": 249, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:23:35.524"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:23:35.527"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:36.267"}
+{"event": "frame", "n": 250, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:23:36.273"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:23:36.277"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:38.931"}
+{"event": "frame", "n": 251, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:23:38.936"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:23:38.940"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:44.604"}
+{"event": "frame", "n": 252, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:23:44.605"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:23:44.609"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:47.370"}
+{"event": "frame", "n": 253, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.8, "mean": 3881.8, "shape": [1425, 2106], "time": "2026-11-30 11:23:47.371"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:23:47.375"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:50.066"}
+{"event": "frame", "n": 254, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:23:50.072"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:23:50.076"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:52.783"}
+{"event": "frame", "n": 255, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:23:52.789"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:23:52.792"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:55.468"}
+{"event": "frame", "n": 256, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:23:55.474"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:23:55.477"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:23:58.137"}
+{"event": "frame", "n": 257, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:23:58.142"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:23:58.146"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:00.847"}
+{"event": "frame", "n": 258, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:24:00.853"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:24:00.856"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:01.616"}
+{"event": "frame", "n": 259, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:24:01.622"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:24:01.626"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:02.417"}
+{"event": "frame", "n": 260, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:24:02.423"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:24:02.427"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:03.168"}
+{"event": "frame", "n": 261, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:24:03.173"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:24:03.177"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:05.876"}
+{"event": "frame", "n": 262, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.4, "shape": [1425, 2106], "time": "2026-11-30 11:24:05.877"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:24:05.881"}
+{"event": "poll", "temp": -5.0, "pwm": 41, "time": "2026-11-30 11:24:08.544"}
+{"event": "frame", "n": 263, "exp": 2.0, "bin": 1, "temp": -5.0, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:24:08.550"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:24:08.554"}
+{"event": "poll", "temp": -5.0, "pwm": 41, "time": "2026-11-30 11:24:11.271"}
+{"event": "frame", "n": 264, "exp": 2.0, "bin": 2, "temp": -5.0, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.4, "shape": [1425, 2106], "time": "2026-11-30 11:24:11.272"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:24:11.276"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:24:13.965"}
+{"event": "frame", "n": 265, "exp": 2.0, "bin": 2, "temp": -5.0, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.4, "shape": [1425, 2106], "time": "2026-11-30 11:24:13.967"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:24:13.970"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:24:14.760"}
+{"event": "frame", "n": 266, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:24:14.766"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:24:14.769"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:17.478"}
+{"event": "frame", "n": 267, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:24:17.479"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:24:17.483"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:20.176"}
+{"event": "frame", "n": 268, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:24:20.177"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:24:20.181"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:22.888"}
+{"event": "frame", "n": 269, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:24:22.894"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:24:22.898"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:23.702"}
+{"event": "frame", "n": 270, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.6, "shape": [1425, 2106], "time": "2026-11-30 11:24:23.703"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:24:23.707"}
+{"event": "poll", "temp": -5.0, "pwm": 41, "time": "2026-11-30 11:24:26.427"}
+{"event": "frame", "n": 271, "exp": 2.0, "bin": 1, "temp": -5.0, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:24:26.433"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:24:26.436"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:32.082"}
+{"event": "frame", "n": 272, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:24:32.083"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:24:32.087"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:37.669"}
+{"event": "frame", "n": 273, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:24:37.675"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:24:37.678"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:40.380"}
+{"event": "frame", "n": 274, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.3, "shape": [1425, 2106], "time": "2026-11-30 11:24:40.382"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:24:40.385"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:43.051"}
+{"event": "frame", "n": 275, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.3, "shape": [2850, 4212], "time": "2026-11-30 11:24:43.056"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:24:43.060"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:43.834"}
+{"event": "frame", "n": 276, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.6, "shape": [1425, 2106], "time": "2026-11-30 11:24:43.835"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:24:43.839"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:44.649"}
+{"event": "frame", "n": 277, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.6, "shape": [1425, 2106], "time": "2026-11-30 11:24:44.650"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:24:44.654"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:47.370"}
+{"event": "frame", "n": 278, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:24:47.371"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:24:47.374"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:48.177"}
+{"event": "frame", "n": 279, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.4, "shape": [1425, 2106], "time": "2026-11-30 11:24:48.178"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:24:48.182"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:53.810"}
+{"event": "frame", "n": 280, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:24:53.816"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:24:53.819"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:54.587"}
+{"event": "frame", "n": 281, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:24:54.593"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:24:54.596"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:57.307"}
+{"event": "frame", "n": 282, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:24:57.313"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:24:57.316"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:24:59.993"}
+{"event": "frame", "n": 283, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:24:59.000"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:25:00.003"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:02.659"}
+{"event": "frame", "n": 284, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:25:02.664"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:25:02.668"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:03.472"}
+{"event": "frame", "n": 285, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:25:03.478"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:25:03.482"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:04.224"}
+{"event": "frame", "n": 286, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:25:04.230"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:25:04.233"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:05.041"}
+{"event": "frame", "n": 287, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.4, "shape": [1425, 2106], "time": "2026-11-30 11:25:05.042"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:25:05.046"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:05.833"}
+{"event": "frame", "n": 288, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.6, "shape": [1425, 2106], "time": "2026-11-30 11:25:05.835"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:25:05.838"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:06.631"}
+{"event": "frame", "n": 289, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.5, "shape": [1425, 2106], "time": "2026-11-30 11:25:06.632"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:25:06.636"}
+{"event": "poll", "temp": -5.0, "pwm": 41, "time": "2026-11-30 11:25:09.324"}
+{"event": "frame", "n": 290, "exp": 2.0, "bin": 2, "temp": -5.0, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.4, "shape": [1425, 2106], "time": "2026-11-30 11:25:09.325"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:25:09.329"}
+{"event": "poll", "temp": -5.0, "pwm": 41, "time": "2026-11-30 11:25:15.001"}
+{"event": "frame", "n": 291, "exp": 5.0, "bin": 2, "temp": -5.0, "pwm": 41, "ok": true, "took": 5.7, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:25:15.002"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:25:15.006"}
+{"event": "poll", "temp": -5.0, "pwm": 41, "time": "2026-11-30 11:25:15.831"}
+{"event": "frame", "n": 292, "exp": 0.0, "bin": 2, "temp": -5.0, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.6, "shape": [1425, 2106], "time": "2026-11-30 11:25:15.834"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:25:15.837"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:25:18.561"}
+{"event": "frame", "n": 293, "exp": 2.0, "bin": 2, "temp": -5.0, "pwm": 42, "ok": true, "took": 2.7, "mean": 3881.7, "shape": [1425, 2106], "time": "2026-11-30 11:25:18.566"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:25:18.569"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:25:19.316"}
+{"event": "frame", "n": 294, "exp": 0.0, "bin": 1, "temp": -5.0, "pwm": 42, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:25:19.323"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:25:19.326"}
+{"event": "poll", "temp": -5.0, "pwm": 42, "time": "2026-11-30 11:25:24.904"}
+{"event": "frame", "n": 295, "exp": 5.0, "bin": 1, "temp": -5.0, "pwm": 42, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:25:24.911"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:25:24.914"}
+{"event": "poll", "temp": -5.1, "pwm": 42, "time": "2026-11-30 11:25:27.566"}
+{"event": "frame", "n": 296, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 42, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:25:27.572"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:25:27.576"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:33.198"}
+{"event": "frame", "n": 297, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:25:33.203"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:25:33.207"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:38.797"}
+{"event": "frame", "n": 298, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 970.6, "shape": [2850, 4212], "time": "2026-11-30 11:25:38.803"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:25:38.807"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:41.508"}
+{"event": "frame", "n": 299, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:25:41.514"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:25:41.518"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:42.261"}
+{"event": "frame", "n": 300, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:25:42.267"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:25:42.271"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:43.050"}
+{"event": "frame", "n": 301, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.7, "shape": [1425, 2106], "time": "2026-11-30 11:25:43.051"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:25:43.055"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:45.715"}
+{"event": "frame", "n": 302, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.3, "shape": [2850, 4212], "time": "2026-11-30 11:25:45.721"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:25:45.725"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:48.456"}
+{"event": "frame", "n": 303, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:25:48.458"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:25:48.463"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:54.130"}
+{"event": "frame", "n": 304, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.7, "mean": 3882.1, "shape": [1425, 2106], "time": "2026-11-30 11:25:54.131"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:25:54.134"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:54.937"}
+{"event": "frame", "n": 305, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:25:54.944"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:25:54.948"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:25:57.690"}
+{"event": "frame", "n": 306, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.3, "shape": [1425, 2106], "time": "2026-11-30 11:25:57.691"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:25:57.695"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:03.349"}
+{"event": "frame", "n": 307, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.7, "mean": 3882.0, "shape": [1425, 2106], "time": "2026-11-30 11:26:03.351"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:26:03.354"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:04.093"}
+{"event": "frame", "n": 308, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.7, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:26:04.099"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:26:04.102"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:06.773"}
+{"event": "frame", "n": 309, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.3, "shape": [2850, 4212], "time": "2026-11-30 11:26:06.779"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:26:06.782"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:12.394"}
+{"event": "frame", "n": 310, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:26:12.395"}
+{"event": "expstart", "exp": 5.0, "bin": 2, "time": "2026-11-30 11:26:12.399"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:18.039"}
+{"event": "frame", "n": 311, "exp": 5.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 3881.9, "shape": [1425, 2106], "time": "2026-11-30 11:26:18.040"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:26:18.044"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:18.837"}
+{"event": "frame", "n": 312, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 3883.9, "shape": [1425, 2106], "time": "2026-11-30 11:26:18.838"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:26:18.842"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:24.420"}
+{"event": "frame", "n": 313, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:26:24.426"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:26:24.429"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:27.163"}
+{"event": "frame", "n": 314, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.4, "shape": [1425, 2106], "time": "2026-11-30 11:26:27.164"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:26:27.167"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:29.896"}
+{"event": "frame", "n": 315, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:26:29.897"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:26:29.901"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:30.660"}
+{"event": "frame", "n": 316, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 971.0, "shape": [2850, 4212], "time": "2026-11-30 11:26:30.666"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:26:30.670"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:33.360"}
+{"event": "frame", "n": 317, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:26:33.366"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:26:33.370"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:34.132"}
+{"event": "frame", "n": 318, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:26:34.138"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:26:34.141"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:36.820"}
+{"event": "frame", "n": 319, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.4, "shape": [2850, 4212], "time": "2026-11-30 11:26:36.826"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:26:36.830"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:37.661"}
+{"event": "frame", "n": 320, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:26:37.666"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:26:37.670"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:40.429"}
+{"event": "frame", "n": 321, "exp": 2.0, "bin": 2, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.8, "mean": 3881.5, "shape": [1425, 2106], "time": "2026-11-30 11:26:40.430"}
+{"event": "expstart", "exp": 2.0, "bin": 1, "time": "2026-11-30 11:26:40.433"}
+{"event": "poll", "temp": -5.1, "pwm": 41, "time": "2026-11-30 11:26:43.103"}
+{"event": "frame", "n": 322, "exp": 2.0, "bin": 1, "temp": -5.1, "pwm": 41, "ok": true, "took": 2.7, "mean": 970.3, "shape": [2850, 4212], "time": "2026-11-30 11:26:43.109"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:26:43.112"}
+{"event": "poll", "temp": -5.1, "pwm": 40, "time": "2026-11-30 11:26:48.762"}
+{"event": "frame", "n": 323, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 40, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:26:48.768"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:26:48.772"}
+{"event": "poll", "temp": -5.1, "pwm": 40, "time": "2026-11-30 11:26:49.585"}
+{"event": "frame", "n": 324, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 40, "ok": true, "took": 0.8, "mean": 3883.6, "shape": [1425, 2106], "time": "2026-11-30 11:26:49.587"}
+{"event": "expstart", "exp": 5.0, "bin": 1, "time": "2026-11-30 11:26:49.590"}
+{"event": "poll", "temp": -5.1, "pwm": 40, "time": "2026-11-30 11:26:55.188"}
+{"event": "frame", "n": 325, "exp": 5.0, "bin": 1, "temp": -5.1, "pwm": 40, "ok": true, "took": 5.6, "mean": 970.5, "shape": [2850, 4212], "time": "2026-11-30 11:26:55.194"}
+{"event": "expstart", "exp": 0.0, "bin": 1, "time": "2026-11-30 11:26:55.198"}
+{"event": "poll", "temp": -5.1, "pwm": 40, "time": "2026-11-30 11:26:55.953"}
+{"event": "frame", "n": 326, "exp": 0.0, "bin": 1, "temp": -5.1, "pwm": 40, "ok": true, "took": 0.8, "mean": 970.9, "shape": [2850, 4212], "time": "2026-11-30 11:26:55.959"}
+{"event": "expstart", "exp": 0.0, "bin": 2, "time": "2026-11-30 11:26:55.962"}
+{"event": "poll", "temp": -5.1, "pwm": 40, "time": "2026-11-30 11:26:56.774"}
+{"event": "frame", "n": 327, "exp": 0.0, "bin": 2, "temp": -5.1, "pwm": 40, "ok": true, "took": 0.8, "mean": 3883.7, "shape": [1425, 2106], "time": "2026-11-30 11:26:56.775"}
+{"event": "expstart", "exp": 2.0, "bin": 2, "time": "2026-11-30 11:26:56.779"}
+{"event": "end", "frames": 328, "bad": 0, "time": "2026-11-30 11:26:59.491"}
+{"event": "poll", "temp": -5.0, "pwm": 0, "time": "2026-11-30 11:26:59.491"}

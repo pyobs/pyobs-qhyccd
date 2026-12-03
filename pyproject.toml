@@ -1,6 +1,6 @@
 [project]
 name = "pyobs-qhyccd"
-version = "2.3.0"
+version = "2.4.0"
 description = "pyobs module for QHYCCD cameras"
 authors = [{ name = "Tim-Oliver Husser", email = "thusser@uni-goettingen.de" }]
 requires-python = ">=3.11"
@@ -9,7 +9,7 @@ readme = "README.md"
 dependencies = [
     "astropy>=7.0.1,<8",
     "numpy>=2.2.5,<3",
-    "pyobs-core>=2.28.0,<3",
+    "pyobs-core>=2.37.1,<3",
 ]
 
 [project.urls]
@@ -20,7 +20,7 @@ Issues = "https://github.com/pyobs/pyobs-qhyccd/issues"
 
 [project.optional-dependencies]
 gui = [
-    "pyobs-core[gui]>=2.28.0,<3",
+    "pyobs-core[gui]>=2.37.1,<3",
     "qasync>=0.28.0",
 ]
 
@@ -30,32 +30,22 @@ dev = [
     "ruff>=0.9.0",
     "pyrefly>=1.1.1",
     "pre-commit>=4.2.0,<5",
-    "cython>=3.0.0,<4",
     "pytest>=8.0.0",
     "pytest-asyncio>=0.24.0",
 ]
 
-[tool.setuptools]
-py-modules = []
-
 [project.scripts]
 qhyccd-gui = 'pyobs_qhyccd.gui:main'
 
-[tool.scikit-build]
-wheel.packages = ["pyobs_qhyccd"]
-
-[tool.cibuildwheel]
-build = "cp311-* cp312-* cp313-* cp314-*"
-skip = "*-musllinux_* *-manylinux_i686"
-archs = ["x86_64"]
-
-[tool.cibuildwheel.linux]
-manylinux-x86_64-image = "manylinux_2_28"
-before-all = "dnf install -y epel-release && dnf install -y cfitsio-devel libusbx-devel"
-
 [build-system]
-requires = ["scikit_build_core>=0.12", "cython>=3.0", "cython-cmake", "numpy>=2.0"]
-build-backend = "scikit_build_core.build"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pyobs_qhyccd"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["lib", "characterization"]
 
 [tool.black]
 line-length = 120
@@ -70,7 +60,7 @@ select = ["E", "F", "W", "I", "UP", "G"]
 
 [tool.pyrefly]
 python-version = "3.11"
-project-excludes = ["pyobs_qhyccd/gui.py"]
+project-excludes = ["pyobs_qhyccd/gui.py", "characterization/**/hang/**"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "strict"

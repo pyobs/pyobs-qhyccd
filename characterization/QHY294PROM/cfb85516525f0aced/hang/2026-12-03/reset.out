@@ -1,0 +1,6 @@
+sending 0xDF to /dev/bus/usb/002/003
+  0.00s [('2-7', 'c297', 'QHY294P-V241226', '3')]
+  0.04s no QHY device
+  1.34s [('1-12', 'c296', 'WestBridge', '7')]
+  1.47s no QHY device
+  2.60s [('2-7', 'c297', 'QHY294P-V241226', '5')]

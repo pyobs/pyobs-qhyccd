@@ -1,0 +1,17 @@
+-- qhyccd.cpp param
+QHYCCD|QHYCCD.CPP|InitQHYCCDResource()|START
+QHYCCD|QHYCCD.CPP|InitQHYCCDResource|auto_detect_camera:false,call InitQHYCCDResourceInside
+QHYCCD|QHYCCD.CPP|InitQHYCCDResourceInside|START
+QHYCCD|QHYCCD.CPP|libusb_version 1.0.30.12037
+QHYCCD|QHYCCD.CPP|libusb_init(libqhyccd_context) called...
+QHYCCD|QHYCCD.CPP|InitQHYCCDResourceInside|numdev set to 0
+QHYCCD|QHYCCD.CPP|InitQHYCCDResourceInside|END
+************************** config file path  25.9.29.10 svn: 15848  ************************************
+QHYCCD|QHYCCD.CPP|InitQHYCCDResource|Load ini filePath = /home/husser/code/pyobs/pyobs-qhyccd  fileName = qhyccd.ini
+OPEN 3.3s
+FRAME 1 11:00:07 took=2.7 mean=3889.0 ok=True
+FRAME 2 11:00:10 took=2.6 mean=3888.9 ok=True
+FRAME 3 11:00:12 took=2.5 mean=3889.2 ok=True
+FRAME 4 11:00:15 took=2.5 mean=3889.0 ok=True
+FRAME 5 11:00:17 took=2.5 mean=3889.0 ok=True
+CLOSED 0.0s
