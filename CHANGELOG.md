@@ -9,6 +9,10 @@ Entries for releases before this file existed were generated from commit subject
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-03
+
+- **The QHYCCD SDK is no longer included and has to be installed on the machine before updating** (see the README).
+  Without it, the camera module does not start.
 - Driver: `get_single_frame` raises `EmptyFrameError` (a `ValueError`) for a frame of zeros. A QHY294PRO-M was seen
   to hang so that every frame comes back empty, about 60 s late, while the SDK reports success; only unplugging USB and
   power of the camera helped. The camera module fails the exposure, the GUI shows the error and warns on stderr when a
