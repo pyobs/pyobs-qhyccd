@@ -24,8 +24,10 @@ class SdkCoolingRamper:
     def __init__(self, driver: Any, ramp: CoolingRamp | None = None):
         """Creates a new ramper and finds out whether the cooler was left running.
 
-        Without a target the cooler is idle and PWM 0 is written, so that CONTROL_CURPWM reads a defined value (it reads
-        garbage until a PWM was set).
+        A cooler that an earlier process left on keeps running, but its target cannot be read. So the sensor temperature
+        is written as target: the first PWM reading after that is the drive level of a running cooler, and 255 (or 0) if
+        the cooler was off (measured on a QHY294PRO-M). A running cooler then holds the temperature, otherwise PWM 0 is
+        written. A cooler at full power cannot be told from one that is off, and is switched off.
 
         Args:
             driver: An open QHYCCDDriver.
@@ -33,11 +35,11 @@ class SdkCoolingRamper:
         """
         self.driver = driver
         self.ramp = ramp if ramp is not None else CoolingRamp(rate_warm=1.0, rate_cool=1.0)
-        self._off = True
+        self._off = False
         if float(driver.get_param(Control.CONTROL_COOLER)) <= COOLER_UNSET:
-            driver.set_param(Control.CONTROL_MANULPWM, 0)
-        else:
-            self._off = False
+            self._write(True, round(self.temperature(), 1))
+            if not 0 < float(driver.get_param(Control.CONTROL_CURPWM)) < PWM_MAX:
+                self.switch_off()
 
     def cooler_is_on(self) -> bool:
         """Whether the cooler is currently switched on."""

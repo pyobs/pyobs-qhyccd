@@ -5,17 +5,22 @@ from __future__ import annotations
 import pytest
 
 try:
-    from pyobs_qhyccd.qhyccddriver import Control  # type: ignore
-
     from pyobs_qhyccd.coolingramper import SdkCoolingRamper
+    from pyobs_qhyccd.qhyccddriver import Control  # type: ignore
 except ImportError as e:  # the camera library is not installed
     pytest.skip(f"Driver cannot be imported: {e}", allow_module_level=True)
 
 
 class FakeDriver:
-    """Stands in for QHYCCDDriver. The sensor sits at a fixed offset above the setpoint while the cooler is on."""
+    """Stands in for QHYCCDDriver. The sensor sits at a fixed offset above the setpoint while the cooler is on.
 
-    def __init__(self, sensor: float, setpoint: float = -100.0, offset: float = 0.5) -> None:
+    A cooler that is switched on starts with a PWM of 255.
+    """
+
+    def __init__(
+        self, sensor: float, setpoint: float = -100.0, offset: float = 0.5, running: bool | None = None
+    ) -> None:
+        self.running = running if running is not None else setpoint > -100.0
         self.sensor = sensor
         self.setpoint = setpoint
         self.pwm = 255.0 * 3  # garbage until a PWM was set
@@ -35,10 +40,13 @@ class FakeDriver:
         self.writes.append((control, value))
         if control == Control.CONTROL_COOLER:
             self.setpoint = value
-            self.sensor = value + self.offset
-            self.pwm = 100.0
+            if self.running:
+                self.sensor = value + self.offset
+            self.pwm = 100.0 if self.running else 255.0
+            self.running = True
         elif control == Control.CONTROL_MANULPWM:
             self.pwm = value
+            self.running = False
 
 
 def run(ramper: SdkCoolingRamper, enabled: bool, target: float, limit: int = 200) -> list[float]:
@@ -54,10 +62,17 @@ def run(ramper: SdkCoolingRamper, enabled: bool, target: float, limit: int = 200
 def test_idle_camera_gets_pwm_0_and_is_off() -> None:
     driver = FakeDriver(sensor=20.0)
     ramper = SdkCoolingRamper(driver)
-    assert driver.writes == [(Control.CONTROL_MANULPWM, 0)]
+    assert driver.writes == [(Control.CONTROL_COOLER, 20.0), (Control.CONTROL_MANULPWM, 0)]
     assert not ramper.cooler_is_on()
     assert ramper.power() == 0
     assert ramper.step(False, 20.0) is None  # nothing to warm up
+
+
+def test_cooler_left_on_by_another_process_holds_its_temperature() -> None:
+    driver = FakeDriver(sensor=-4.5, running=True)  # the target cannot be read
+    ramper = SdkCoolingRamper(driver)
+    assert driver.writes == [(Control.CONTROL_COOLER, -4.5)]
+    assert ramper.cooler_is_on() and ramper.setpoint() == -4.5
 
 
 def test_cooler_left_on_is_found() -> None:

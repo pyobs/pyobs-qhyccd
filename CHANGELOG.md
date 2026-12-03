@@ -41,6 +41,8 @@ Entries for releases before this file existed were generated from commit subject
   offset spin boxes with the ranges from the SDK, and a cooler control with target, current temperature and drive level
   (setpoint written to `CONTROL_COOLER` and ramped at 1 degC/min, with a warm-up offer on close, like asi-gui). The window
   size follows the read mode (47M mode: 8336x5648).
+- GUI: a cooler that another process left on is no longer switched off when the GUI opens. It holds the current sensor
+  temperature. A cooler that runs at full power is still switched off, since it looks like one that is off.
 - GUI: the pixel size is left out of the FITS header if the SDK returns garbage (QHY294PRO-M), and the header test now
   uses a pixel size in um as the SDK reports it.
 - Driver: `QHYCCDDriver.open(read_mode=...)`, `get_read_modes()` and `get_param_limits()`.
