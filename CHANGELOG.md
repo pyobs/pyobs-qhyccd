@@ -9,6 +9,10 @@ Entries for releases before this file existed were generated from commit subject
 
 ## [Unreleased]
 
+- Camera module: the FITS header has no setpoint (`DET-TSET`) while the cooler is off. Before, it had the configured one.
+- Camera module: if the SDK does not respond, e.g. during a hang, the cooling update logs that once instead of a
+  traceback every 6 s.
+
 ## [2.4.0] - 2026-12-03
 
 - **The QHYCCD SDK is no longer included and has to be installed on the machine before updating** (see the README).

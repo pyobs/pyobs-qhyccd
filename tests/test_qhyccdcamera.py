@@ -411,6 +411,27 @@ async def test_image_header_has_the_shared_cards() -> None:
     assert h["DET-BIN1"] == 1 and h["XORGSUBF"] == 0
     assert (h["DATAMIN"], h["DATAMAX"], h["DATAMEAN"]) == (1.0, 8.0, 4.5)
 
+    camera._cooling_off = True
+    image = await camera._get_image_with_header(data, "2026-11-17T10:00:00.000000", 5.0)
+    assert "DET-TSET" not in image.header
+
+
+@pytest.mark.asyncio
+async def test_cooling_update_logs_a_blocked_sdk_once(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    camera = QHYCCDCamera()
+    camera._driver = MagicMock()
+    camera._run_blocking_or_raise = AsyncMock(  # type: ignore[method-assign]
+        side_effect=[TimeoutError("blocked"), TimeoutError("blocked"), asyncio.CancelledError]
+    )
+    monkeypatch.setattr(qhyccdcamera.asyncio, "sleep", AsyncMock())
+
+    with pytest.raises(asyncio.CancelledError):
+        await camera._update_cooling()
+
+    assert [r.levelname for r in caplog.records if "Could not update cooling" in r.message] == ["WARNING"]
+
 
 class _FakeDriverClass:
     """Stands in for QHYCCDDriver when the camera is opened again; every instance is a MagicMock."""

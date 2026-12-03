@@ -531,7 +531,7 @@ class QHYCCDCamera(
                     offset=self._offset,
                     temperature=self._current_temperature,
                     cooler_power=await self._get_cooling_power(),
-                    setpoint=self._commanded_setpoint(),
+                    setpoint=None if self._cooling_off else self._commanded_setpoint(),
                     data=image_data,
                 )
             )
@@ -678,6 +678,7 @@ class QHYCCDCamera(
             raise ValueError("No camera driver.")
 
         failed = 0
+        timed_out = False
         while True:
             try:
                 await asyncio.sleep(1.0)
@@ -698,6 +699,7 @@ class QHYCCDCamera(
                     return current_temp, power_raw, cooler_available
 
                 temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                timed_out = False
                 if temperature == _PARAM_ERROR:
                     failed += 1
                     if failed >= _LOST_AFTER:
@@ -726,6 +728,10 @@ class QHYCCDCamera(
                     await CoolingRampMixin.set_cooling(self, True, self._current_temperature + 5.0, ramp=False)
                     await CoolingRampMixin.set_cooling(self, True, self._wanted_setpoint)
 
+            except TimeoutError as e:
+                # a hanging readout blocks the SDK for about a minute, so only log the first one
+                log.log(logging.DEBUG if timed_out else logging.WARNING, "Could not update cooling: %s", e)
+                timed_out = True
             except Exception:
                 log.exception("Error updating cooling.")
 
