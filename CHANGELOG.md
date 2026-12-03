@@ -14,11 +14,16 @@ Entries for releases before this file existed were generated from commit subject
   power of the camera helped. The camera module fails the exposure, the GUI shows the error and warns on stderr when a
   readout takes longer than 30 s.
 - Camera module: a readout that times out or gives an empty frame makes the module wait for the SDK call to return
-  (at most 90 s), close the camera and open it again with the current gain, offset, setpoint and `params`, and fail the
-  exposure with a `GrabImageError` that says so (or that the camera should be unplugged, if that did not work). The
-  exposure is not repeated automatically. A USB reset under an open handle gives the same empty frames, and opening
-  again cleared them; whether it clears the hang seen at the telescope is not known. Before, the 5 s timeout of the
-  readout came first and the module only reported the timeout.
+  (at most 90 s), close the camera, reset its USB chip (QHY294PRO-M only), open it again with the current gain, offset,
+  setpoint and `params`, and fail the exposure with a `GrabImageError` that says so (or that the camera should be
+  unplugged, if that did not work). The exposure is not repeated automatically. This cleared the empty frames that a USB
+  reset under an open handle gives; whether it clears the hang seen at the telescope is not known. Before, the 5 s timeout of the readout came first and
+  the module only reported the timeout. If the next readout fails too, the camera is not opened again and the error says
+  what to do.
+- Camera module: a camera that disconnects no longer ends the process. The module opens it again when it is back and
+  ramps the cooler to its setpoint. For this, a bug in `CloseQHYCCD` is patched in memory (Linux x86_64 only).
+- Camera module: `reset_on_open` (off by default) resets the USB chip of a QHY294PRO-M when the module starts, which
+  clears the hang with empty frames after a reboot of the PC. It switches the cooler off.
 
 - Cooling: the setpoint is written to `CONTROL_COOLER` (the camera regulates by itself) instead of calling
   `ControlQHYCCDTemp` once per ramp step. `cooling_control="temperature"` keeps the old SDK call and now repeats it

@@ -48,6 +48,10 @@ The *QHYCCDCamera* class is derived from *BaseCamera* (see *pyobs* documentation
     sdk:
         Path to libqhyccd.so of the QHYCCD SDK (default: environment variable QHYCCD_SDK, else
         /usr/local/lib/libqhyccd.so).
+    reset_on_open:
+        Reset the USB chip of the camera when the module starts (default: false). This clears the hang with empty
+        frames that a QHY294PRO-M has after a reboot of the PC. It takes about 5 s and switches the cooler off. Only
+        done for firmware versions known to support it. No other process may have the camera open.
     cooling_rate_cool / cooling_rate_warm:
         Maximum rate in degC/min when lowering / raising the setpoint (default: 1.0 / 1.0). Warming up
         (raising the setpoint or switching cooling off) is ramped at cooling_rate_warm before the cooler is

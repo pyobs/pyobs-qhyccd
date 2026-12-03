@@ -30,14 +30,26 @@ from pyobs.utils.frameheader import FrameSettings, make_frame_header
 from pyobs.utils.parallel import event_wait
 
 from .blocking import SDK_CALL_TIMEOUT, BlockingSdkMixin
-from .qhyccddriver import Control, EmptyFrameError, QHYCCDDriver, set_log_level, set_sdk_path
+from .qhyccddriver import (
+    Control,
+    EmptyFrameError,
+    QHYCCDDriver,
+    is_close_patched,
+    is_library_loaded,
+    patch_close,
+    set_log_level,
+    set_sdk_path,
+)
+from .usbreset import CameraResetError, reset_camera
 
 log = logging.getLogger(__name__)
 
 # after a failed readout: how long to wait for the SDK call to return (a hanging camera takes about 60 s), and the time
-# limit for opening the camera again
+# limit for resetting the camera and opening it again (takes about 8 s, the reset alone gives up after 30 s)
 HUNG_READOUT_WAIT = 90.0
-REOPEN_TIMEOUT = 15.0
+REOPEN_TIMEOUT = 50.0
+# time limit for the USB reset before the camera is opened (reset_on_open)
+RESET_TIMEOUT = 45.0
 UNPLUG = "Unplug USB and power of the camera."
 
 # GetQHYCCDParam(CONTROL_COOLER) returns the last target that was set, and -100 if none was set since the camera was
@@ -45,6 +57,12 @@ UNPLUG = "Unplug USB and power of the camera."
 _COOLER_UNSET = -99.0
 # CONTROL_CURPWM and CONTROL_MANULPWM range
 _PWM_MAX = 255.0
+# GetQHYCCDParam returns this if it fails, which it always does after the camera disconnected
+_PARAM_ERROR = float(0xFFFFFFFF)
+# so many failed temperature readings in a row (one per second) mean that the camera is gone, and how long to wait
+# between attempts to open it again
+_LOST_AFTER = 3
+_RECONNECT_DELAY = 10.0
 _COOLING_CONTROLS = ("cooler", "temperature")
 
 
@@ -66,6 +84,7 @@ class QHYCCDCamera(
         cooling_control: str = "cooler",
         pwm_wrap_workaround: bool = False,
         sdk: str | None = None,
+        reset_on_open: bool = False,
         **kwargs: Any,
     ):
         """Initializes a new QHYCCDCamera.
@@ -91,6 +110,10 @@ class QHYCCDCamera(
                 that is too small gives the same symptom. Off by default; check the supply before enabling it.
             sdk: Path of libqhyccd.so of the QHYCCD SDK. None uses the environment variable QHYCCD_SDK, else
                 /usr/local/lib/libqhyccd.so.
+            reset_on_open: Reset the USB chip of the camera when the module starts, see usbreset. This clears the hang
+                with empty frames after a reboot of the PC, takes about 5 s and switches the cooler off. Only done for
+                firmware versions known to support it, and not if another module in this process uses the SDK. No
+                other process may have the camera open, it would crash.
         """
         set_sdk_path(sdk)
         if cooling_control not in _COOLING_CONTROLS:
@@ -121,15 +144,25 @@ class QHYCCDCamera(
         self._default_offset = default_offset
         self._gain: float | None = None
         self._offset: float | None = None
+        self._reset_on_open = reset_on_open
+        # True from opening the camera again after a failed readout until the next good frame
+        self._reopened = False
+        # whether the last reopen included a USB reset
+        self._was_reset = False
 
         self.add_background_task(self._update_cooling)
 
     async def open(self) -> None:
         """Open module."""
+        # before BaseCamera.open() starts the background tasks, which need the driver
+        if self._reset_on_open:
+            await self._run_blocking_or_raise(self._reset_camera, timeout=RESET_TIMEOUT)
+
         await BaseCamera.open(self)
 
         def _connect() -> tuple[int, int]:
             set_log_level(0)
+            patch_close()
             self._driver = driver = self._open_driver(self._default_gain, self._default_offset)
             self._init_cooling_state(driver)
 
@@ -171,9 +204,22 @@ class QHYCCDCamera(
         await self.comm.set_state(IGain, GainState(gain=gain, offset=offset))
 
     @staticmethod
+    def _reset_camera() -> None:
+        """Reset the USB chip of the camera before the SDK is loaded (blocking). Problems are only logged."""
+        if is_library_loaded():
+            log.warning("Not resetting the camera, the QHYCCD SDK is already loaded in this process.")
+            return
+        try:
+            reset_camera()
+        except CameraResetError as e:
+            log.warning("Resetting the camera failed: %s", e)
+
+    @staticmethod
     def _open_driver(gain: float | None, offset: float | None) -> QHYCCDDriver:
         """Open the first camera and set USB traffic, gain, offset and 16 bit (blocking)."""
         devices = QHYCCDDriver.list_devices()
+        if not devices:
+            raise ValueError("No camera found.")
         driver = QHYCCDDriver(devices[0])
         driver.open()
 
@@ -194,10 +240,11 @@ class QHYCCDCamera(
 
         return driver
 
-    def _reopen_driver(self) -> None:
-        """Close the camera and open it again with the current gain, offset, setpoint and custom params (blocking).
+    def _reopen_driver(self, reset: bool = True) -> None:
+        """Close the camera, reset it and open it again with the current gain, offset, setpoint and params (blocking).
 
-        Binning and window need nothing, they are written before every exposure.
+        Binning and window need nothing, they are written before every exposure. If the camera cannot be reset, it is
+        only opened again. Without reset, the setpoint is left to the caller.
         """
         old, self._driver = self._driver, None
         if old is not None:
@@ -206,41 +253,88 @@ class QHYCCDCamera(
             except ValueError as e:
                 log.warning("Closing the camera failed: %s", e)
 
+        self._was_reset = False
+        if reset and is_close_patched():
+            try:
+                reset_camera()
+                self._was_reset = True
+            except CameraResetError as e:
+                log.warning("The camera was not reset: %s", e)
+
         driver = self._open_driver(self._gain, self._offset)
         if self._params is not None:
             self._set_custom_params(driver, self._params)
         if driver.is_control_available(Control.CONTROL_COOLER):
             if self._cooling_off:
                 driver.set_param(Control.CONTROL_MANULPWM, 0)
-            else:
-                # whether the camera keeps its setpoint over a reopen is not known, so give it again
+            elif reset:
+                # the cooler is off after a reset
                 self._write_setpoint(driver, self._commanded_setpoint())
         self._driver = driver
 
+    async def _reconnect(self, lost: QHYCCDDriver | None) -> None:
+        """Open the camera again after it disconnected, or after opening it failed. Waits if that does not work.
+
+        Args:
+            lost: The driver that does not work any more, or None if there is none.
+        """
+
+        def _reopen() -> bool:
+            # _recover_from_failed_readout() may have opened it in the meantime
+            if self._driver is not lost:
+                return False
+            self._reopen_driver(reset=False)
+            log.info("Camera is connected again.")
+            return self._driver is not None and self._driver.is_control_available(Control.CONTROL_COOLER)
+
+        try:
+            if await self._run_blocking_or_raise(_reopen, timeout=REOPEN_TIMEOUT) and not self._cooling_off:
+                # the sensor may be warm, so ramp from its temperature
+                setpoint = self._commanded_setpoint()
+                self._cooling_commanded = None
+                if self._cooling_target is None:
+                    await self.set_cooling(True, setpoint)
+        except Exception as e:
+            # the first attempt sets the driver to None
+            log.log(logging.DEBUG if lost is None else logging.ERROR, "Could not open the camera, will retry: %s", e)
+            await asyncio.sleep(_RECONNECT_DELAY)
+
     async def _recover_from_failed_readout(self, error: Exception) -> str:
-        """Open the camera again after a readout that timed out or gave an empty frame.
+        """Open the camera again after a readout that timed out or gave an empty frame, unless that did not help before.
 
         A hanging QHY294PRO-M returns an all-zero frame about 60 s late while the SDK reports success. A reset of the
-        device under an open handle gives the same, and opening the camera again cleared that (measured). Whether it
-        also clears the hang seen at the telescope, which needed a replug, is not known.
+        device under an open handle gives the same, and opening the camera again cleared that (measured). The hang after
+        a reboot of the PC needs a reset of the USB chip (see usbreset), so that is done before opening.
 
         Returns:
             The message for the GrabImageError.
         """
-        log.error("Readout failed (%s), the camera may hang. Opening it again...", error)
+        log.error("Readout failed (%s), the camera may hang.", error)
         # a readout that timed out still holds the driver lock until the SDK returns
         if not await self._run_blocking(lambda: None, timeout=HUNG_READOUT_WAIT):
-            return f"Readout failed ({error}) and the SDK did not return within {HUNG_READOUT_WAIT:.0f} s. {UNPLUG}"
+            return (
+                f"Readout failed ({error}) and the SDK did not return within {HUNG_READOUT_WAIT:.0f} s. "
+                f"{self._restart_hint()}"
+            )
+        if self._reopened:
+            return f"Readout failed again after opening the camera again ({error}). {self._restart_hint()}"
+        log.info("Resetting the camera and opening it again...")
         try:
             await self._run_blocking_or_raise(self._reopen_driver, timeout=REOPEN_TIMEOUT)
         except Exception as e:
             log.exception("Opening the camera again failed.")
-            return f"Readout failed ({error}) and opening the camera again failed ({e}). {UNPLUG}"
+            return f"Readout failed ({error}) and opening the camera again failed ({e}). {self._restart_hint()}"
+        self._reopened = True
         log.warning("Camera opened again after a failed readout.")
-        return (
-            f"Readout failed ({error}). The camera was opened again, the exposure can be repeated; if it fails again, "
-            "unplug USB and power of the camera."
-        )
+        return f"Readout failed ({error}). The camera was opened again, the exposure can be repeated."
+
+    def _restart_hint(self) -> str:
+        """What to do if opening the camera again did not help."""
+        if self._was_reset:
+            return UNPLUG
+        if self._reset_on_open:
+            return f"Restart the module, which resets the camera. If that does not help: {UNPLUG}"
+        return f"Restart the module with reset_on_open set to true. If that does not help: {UNPLUG}"
 
     def _init_cooling_state(self, driver: QHYCCDDriver) -> None:
         """Find out whether the cooler was left running (blocking).
@@ -419,6 +513,7 @@ class QHYCCDCamera(
         except (TimeoutError, EmptyFrameError) as e:
             # a hanging camera delivers zeros about 60 s late, so the timeout usually comes first
             raise GrabImageError(await self._recover_from_failed_readout(e)) from e
+        self._reopened = self._was_reset = False
         return await self._get_image_with_header(image_data, date_obs, exposure_time)
 
     async def _wait_exposure(self, abort_event: asyncio.Event, exposure_time: float, open_shutter: bool) -> bool:
@@ -509,12 +604,14 @@ class QHYCCDCamera(
         if self._driver is None:
             raise ValueError("No camera driver.")
 
+        failed = 0
         while True:
             try:
                 await asyncio.sleep(1.0)
                 # looked up every time, the driver is replaced when the camera is opened again after a failed readout
                 driver = self._driver
                 if driver is None:
+                    await self._reconnect(None)
                     continue
 
                 def _poll() -> tuple[float, float, bool]:
@@ -527,7 +624,16 @@ class QHYCCDCamera(
                         driver.set_temperature(commanded)
                     return current_temp, power_raw, cooler_available
 
-                self._current_temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                temperature, power_raw, cooler_available = await self._run_blocking_or_raise(_poll)
+                if temperature == _PARAM_ERROR:
+                    failed += 1
+                    if failed >= _LOST_AFTER:
+                        failed = 0
+                        log.error("The camera does not respond, it was probably disconnected. Opening it again...")
+                        await self._reconnect(driver)
+                    continue
+                failed = 0
+                self._current_temperature = temperature
 
                 # publish live temperatures and cooling state
                 await self.comm.set_state(

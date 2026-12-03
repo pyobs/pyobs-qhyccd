@@ -376,6 +376,9 @@ def _camera_with_failing_readout(
     camera._wait_exposure = AsyncMock(return_value=False)  # type: ignore[method-assign]
     fake = _FakeDriverClass()
     monkeypatch.setattr(qhyccdcamera, "QHYCCDDriver", fake)
+    # never reset a real camera that is connected to this PC
+    monkeypatch.setattr(qhyccdcamera, "is_close_patched", lambda: False)
+    monkeypatch.setattr(qhyccdcamera, "reset_camera", MagicMock())
     return camera, old, fake
 
 
@@ -463,3 +466,100 @@ async def test_sdk_that_never_returns_says_unplug(monkeypatch: pytest.MonkeyPatc
     finally:
         release.set()
         await asyncio.sleep(0.05)
+
+
+@pytest.mark.asyncio
+async def test_second_failed_readout_asks_for_a_restart(monkeypatch: pytest.MonkeyPatch) -> None:
+    camera, _, fake = _camera_with_failing_readout(monkeypatch, _raise_empty)
+    with pytest.raises(GrabImageError, match="opened again"):
+        await camera._expose(1.0, False, asyncio.Event())
+
+    fake.opened[0].get_single_frame.side_effect = _raise_empty
+    with pytest.raises(GrabImageError, match="Restart the module with reset_on_open"):
+        await camera._expose(1.0, False, asyncio.Event())
+
+    assert len(fake.opened) == 1  # not opened a second time
+
+
+@pytest.mark.asyncio
+async def test_camera_is_reset_between_close_and_open(monkeypatch: pytest.MonkeyPatch) -> None:
+    camera, old, fake = _camera_with_failing_readout(monkeypatch, _raise_empty)
+    state: list[tuple[int, int]] = []
+    monkeypatch.setattr(qhyccdcamera, "is_close_patched", lambda: True)
+    monkeypatch.setattr(qhyccdcamera, "reset_camera", lambda: state.append((old.close.call_count, len(fake.opened))))
+    with pytest.raises(GrabImageError, match="opened again"):
+        await camera._expose(1.0, False, asyncio.Event())
+    assert state == [(1, 0)]
+
+    # a restart would do the same reset again, so only unplugging is left
+    fake.opened[0].get_single_frame.side_effect = _raise_empty
+    with pytest.raises(GrabImageError, match="Unplug USB and power") as info:
+        await camera._expose(1.0, False, asyncio.Event())
+    assert "Restart the module" not in str(info.value)
+    assert len(state) == 1
+
+
+@pytest.mark.asyncio
+async def test_camera_that_cannot_be_reset_is_opened_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    camera, _, fake = _camera_with_failing_readout(monkeypatch, _raise_empty)
+    monkeypatch.setattr(qhyccdcamera, "is_close_patched", lambda: True)
+    monkeypatch.setattr(
+        qhyccdcamera, "reset_camera", MagicMock(side_effect=qhyccdcamera.CameraResetError("unknown firmware"))
+    )
+
+    with pytest.raises(GrabImageError, match="opened again"):
+        await camera._expose(1.0, False, asyncio.Event())
+
+    assert camera._driver is fake.opened[0]
+
+
+@pytest.mark.asyncio
+async def test_good_frame_allows_opening_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    camera, old, _ = _camera_with_failing_readout(monkeypatch, None)
+    camera._get_image_with_header = AsyncMock()  # type: ignore[method-assign]
+    camera._reopened = True
+    old.get_single_frame.return_value = np.ones((2, 2))
+
+    await camera._expose(1.0, False, asyncio.Event())
+
+    assert camera._reopened is False
+
+
+@pytest.mark.asyncio
+async def test_disconnected_camera_is_opened_again_without_a_reset(monkeypatch: pytest.MonkeyPatch) -> None:
+    camera, old, fake = _camera_with_failing_readout(monkeypatch, None)
+    monkeypatch.setattr(qhyccdcamera, "is_close_patched", lambda: True)
+    monkeypatch.setattr(qhyccdcamera, "_RECONNECT_DELAY", 0.0)
+    camera._current_temperature = 5.0
+
+    fake.fail = ValueError("No camera found.")  # still unplugged
+    await camera._reconnect(old)
+    assert camera._driver is None
+
+    fake.fail = None
+    fake.controls_available = True
+    camera._cooling_commanded = -7.0
+    await camera._reconnect(None)
+    assert camera._driver is fake.opened[0]
+    # the sensor may be warm: ramped from its temperature, not written at once
+    assert Control.CONTROL_COOLER not in [c.args[0] for c in fake.opened[0].set_param.call_args_list]
+    assert (camera._cooling_target, camera._cooling_commanded) == ((True, -7.0), None)
+
+    await camera._reconnect(None)  # opened by something else in the meantime
+    await camera._reconnect(old)
+    assert len(fake.opened) == 1
+    qhyccdcamera.reset_camera.assert_not_called()  # type: ignore[attr-defined]
+
+
+def test_reset_is_skipped_if_the_sdk_is_loaded(monkeypatch: pytest.MonkeyPatch) -> None:
+    reset = MagicMock()
+    monkeypatch.setattr(qhyccdcamera, "reset_camera", reset)
+
+    monkeypatch.setattr(qhyccdcamera, "is_library_loaded", lambda: True)
+    QHYCCDCamera._reset_camera()
+    reset.assert_not_called()
+
+    monkeypatch.setattr(qhyccdcamera, "is_library_loaded", lambda: False)
+    reset.side_effect = qhyccdcamera.CameraResetError("no camera")
+    QHYCCDCamera._reset_camera()  # only logged
+    reset.assert_called_once()

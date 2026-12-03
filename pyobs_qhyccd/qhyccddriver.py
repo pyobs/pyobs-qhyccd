@@ -8,6 +8,9 @@ libraries (for example pycares) changes that. close() therefore does not call Cl
 ReleaseQHYCCDResource; the handle is leaked until the process ends. Set QHYCCD_CALL_CLOSE=1 to call CloseQHYCCD anyway
 (for an SDK that fixed this).
 
+The SDK also calls CloseQHYCCD by itself when the camera disconnects, which ends the process. patch_close() works around
+that in memory (see sdkpatch), but the program then has to notice by itself that the camera is gone.
+
 The library is loaded on first use. It is looked for at the path given to set_sdk_path() or load_library(), else in the
 environment variable QHYCCD_SDK, else at DEFAULT_SDK_PATH.
 """
@@ -16,6 +19,7 @@ from __future__ import annotations
 
 import ctypes
 import ctypes.util
+import logging
 import os
 import threading
 from enum import Enum
@@ -23,6 +27,10 @@ from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
+
+from .sdkpatch import SdkPatchError, patch_thread_join
+
+log = logging.getLogger(__name__)
 
 DEFAULT_SDK_PATH = "/usr/local/lib/libqhyccd.so"
 SDK_ENV_VAR = "QHYCCD_SDK"
@@ -168,6 +176,7 @@ def _call_close() -> bool:
 
 _lib: ctypes.CDLL | None = None
 _lib_path: str | None = None
+_close_patched = False
 _requested_path: str | None = None
 
 
@@ -224,6 +233,29 @@ def load_library(path: str | None = None) -> ctypes.CDLL:
             function.argtypes = argtypes
         _lib, _lib_path = lib, wanted
         return lib
+
+
+def is_library_loaded() -> bool:
+    """Whether the SDK library was already loaded in this process."""
+    return _lib is not None
+
+
+def patch_close() -> None:
+    """Work around the bug in CloseQHYCCD, loading the library if necessary. Call it before opening a camera."""
+    global _close_patched
+    with _sdk_lock:
+        if _close_patched:
+            return
+        try:
+            patch_thread_join(load_library().CloseQHYCCD)
+            _close_patched = True
+        except SdkPatchError as e:
+            log.warning("Could not patch the QHYCCD SDK, a camera that disconnects may end the process: %s", e)
+
+
+def is_close_patched() -> bool:
+    """Whether the camera may disconnect while the SDK is loaded, see sdkpatch."""
+    return _close_patched
 
 
 def set_log_level(log_level: int) -> None:
