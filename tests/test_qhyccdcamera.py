@@ -650,3 +650,17 @@ def test_reset_is_skipped_if_the_sdk_is_loaded(monkeypatch: pytest.MonkeyPatch) 
     reset.side_effect = qhyccdcamera.CameraResetError("no camera")
     QHYCCDCamera._reset_camera()  # only logged
     reset.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_unknown_gain_device_raises_before_touching_the_camera() -> None:
+    camera = QHYCCDCamera()
+    driver = _driver_with(-4.0, 100.0)
+    camera._driver = driver
+
+    with pytest.raises(ValueError, match="device"):
+        await camera.set_gain(10.0, device=1)
+    with pytest.raises(ValueError, match="device"):
+        await camera.set_offset(10.0, device=1)
+
+    driver.set_param.assert_not_called()

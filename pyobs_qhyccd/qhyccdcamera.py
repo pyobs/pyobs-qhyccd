@@ -735,12 +735,18 @@ class QHYCCDCamera(
             except Exception:
                 log.exception("Error updating cooling.")
 
-    async def set_gain(self, gain: float, **kwargs: Any) -> None:
+    async def set_gain(self, gain: float, device: int = 0, **kwargs: Any) -> None:
         """Set the camera gain.
 
         Args:
             gain: New camera gain.
+            device: Only 0 exists, the camera has one gain.
+
+        Raises:
+            ValueError: If the device is not 0.
         """
+        if device != 0:
+            raise ValueError(f"Unknown gain device {device}, the camera has only device 0.")
         if self._driver is None:
             raise ValueError("No camera driver.")
         driver = self._driver
@@ -753,12 +759,18 @@ class QHYCCDCamera(
         self._gain, self._offset = gain, offset
         await self.comm.set_state(IGain, GainState(gain=gain, offset=offset))
 
-    async def set_offset(self, offset: float, **kwargs: Any) -> None:
+    async def set_offset(self, offset: float, device: int = 0, **kwargs: Any) -> None:
         """Set the camera offset.
 
         Args:
             offset: New camera offset.
+            device: Only 0 exists, the camera has one gain.
+
+        Raises:
+            ValueError: If the device is not 0.
         """
+        if device != 0:
+            raise ValueError(f"Unknown gain device {device}, the camera has only device 0.")
         if self._driver is None:
             raise ValueError("No camera driver.")
         driver = self._driver
