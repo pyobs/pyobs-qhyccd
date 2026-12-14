@@ -9,6 +9,7 @@ Entries for releases before this file existed were generated from commit subject
 
 ## [Unreleased]
 
+- `QHYCCDCamera` and `QHYCCDVideo`: `set_gain` and `set_offset` take the new argument `device` of `IGain` (pyobs-core, for cameras with more than one gain) and raise a `ValueError` for a device other than 0.
 - Camera module: the FITS header has no setpoint (`DET-TSET`) while the cooler is off. Before, it had the configured one.
 - Camera module: if the SDK does not respond, e.g. during a hang, the cooling update logs that once instead of a
   traceback every 6 s.
